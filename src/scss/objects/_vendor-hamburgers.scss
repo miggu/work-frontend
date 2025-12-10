@@ -1,0 +1,42 @@
+///
+/// @name Hamburger Menu
+/// Hamburgers is added via YARN, this is the only file you should edit, including the custom overrides which are in place.
+/// @link https://jonsuh.com/hamburgers/
+
+$hamburger-padding-x: 0;
+$hamburger-padding-y: 10px;
+$hamburger-layer-color: $Shark;
+$hamburger-layer-width: 18px;
+@import '~hamburgers/_sass/hamburgers/hamburgers';
+
+
+.hamburger {
+
+	margin-left: 10px;
+	
+	&-box {
+		margin-top: 0;
+	}
+	
+	&--spring .hamburger-inner {
+	
+		height: 2px;
+		top: 2px;
+	
+		&:before,
+		&:after {
+			height: 2px;
+		}
+	
+		&:before {
+			top: 6px;
+		}
+	
+		&:after {
+			top: 12px;
+		}
+	
+	}
+	
+
+}

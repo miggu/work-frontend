@@ -1,0 +1,44 @@
+/////
+/// @name Call To Actions
+/// @author Rob Watson
+///
+////
+
+
+
+.newparagraph {
+	border: 1px solid red;
+}
+
+.cta {
+	display: block;
+	font-weight: 700;
+	padding: 10px 20px;
+	// to be amended
+	display: table;
+	text: {
+		align: center;
+		decoration: none;
+		// transform: uppercase;
+	}
+
+	&--internal,
+	&--in_stock {
+		background: $Fern;
+		color: $White;
+	}
+
+	&--coming_soon {
+		background: $Terracotta;
+		color: $White;
+	}
+
+}
+
+.action-box {
+	text-align: center;
+	margin-top: 20px;
+
+}
+
+//

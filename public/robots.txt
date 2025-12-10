@@ -1,0 +1,9 @@
+User-agent: *
+
+Disallow: /wp-admin/
+Disallow: /wp-content/
+Disallow: /*sort=release_date_asc*
+Disallow: /*sort=release_date_desc*
+Disallow: /*sort=price_desc*
+Disallow: /*sort=price_asc*
+Disallow: /*q=*

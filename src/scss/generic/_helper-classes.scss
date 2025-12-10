@@ -1,0 +1,212 @@
+/////
+/// A number of helper classes have been added to aid rapid development, all classes are prefixed with hc-
+/// @group Helper Classses
+/// @author Rob Watson
+////
+
+/// @name Screen Reader Text
+/// This hides text, but makes it readable for screen readers
+.hc-srt {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute !important;
+  width: 1px;
+  word-wrap: normal !important;
+
+  &:focus {
+    background-color: #eee;
+    clip: auto !important;
+    clip-path: none;
+    color: #444;
+    display: block;
+    font-size: 1em;
+    height: auto;
+    left: 5px;
+    line-height: normal;
+    padding: 15px 23px 14px;
+    text-decoration: none;
+    top: 5px;
+    width: auto;
+    z-index: 100000;
+  }
+
+}
+
+/// @name Text Align Left
+/// By default the site is aligned left, but you might require this if a parent block has the helper class of either .hc-tac or .hc-tar
+.hc-tal {
+  text-align: left;
+}
+/// @name Text Align Center
+.hc-tac {
+  text-align: center;
+}
+/// @name Text Align Right
+.hc-tar {
+  text-align: right;
+}
+
+
+/// @name Text Colour Red
+.hc-text-red {
+  color: $Terracotta;
+}
+
+/// @name Text Colour Green
+.hc-text-green {
+  color: $Fern;
+}
+
+/// @name Text Colour Blue
+.hc-text-blue {
+  color: $Indigo;
+}
+
+
+
+/// @name Border-radius
+// We might want to add a cheeky border-radius to some items.
+.hc-br {
+
+  &--large {
+    border-radius: 12px;
+  }
+
+  &--small {
+    border-radius: 6px;
+  }
+
+}
+
+/// @name border-bottom
+// Adding a bottom border to wide site elements usually.
+.hc-bb {
+  border-bottom: 1px solid $Concrete;
+
+  &--mobile {
+    border-bottom: 1px solid $Concrete;
+
+    @include md-up {
+      border-bottom: 0;
+    }
+  }
+}
+
+/// @name Gray-background NOTE: U.S. spelling - not just to annoy Mike.
+// Slightly complicated perhaps? But allows a grey BG on anyhting smaller than medium.
+.hc-gray-bg {
+
+  background-color: $Concrete;
+
+  &--mobile {
+    background-color: $White;
+
+    @include md-down {
+      background-color: $Concrete;
+    }
+  }
+}
+
+
+/// @name Responsive Images
+.hc-rwd-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+// center hor center vert
+.hc-c-c {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+
+/// @name Display conditionally
+
+.hc-only-desktop {
+  display: none;
+  @include md-up {
+    display: block;
+  }
+}
+
+.hc-only-mobile {
+
+  @include md-up {
+    display: none;
+  }
+}
+
+/// @name Fill height
+.hc-fill-height {
+  height: 100%;
+}
+
+/// @name Hidden
+// Hide some stuff...
+.hc-hidden {
+  display: none;
+}
+
+.hc-desktop-hide {
+  @include md-up {
+    display: none;
+  }
+}
+
+.hc-mobile-hide {
+  @include md-down {
+    display: none;
+  }
+}
+
+
+/// @name Position
+.hc-pos-unset {
+  position: unset;
+}
+
+/// @name Hidden
+// Hide some stuff...
+.hc-pos-relative {
+  position: relative;
+}
+
+
+/// @name Availabily
+
+.hc-available {
+  color: $Fern;
+}
+
+.hc-unavailable {
+  color: $Terracotta;
+}
+
+.hc-mobile-flow {
+  margin: 36px 24px;
+}
+
+// helper class to scaffold app
+.bumper {
+  height:100px
+}
+
+// Not really a helper class, but this one sets the sticky footer:
+.scroll-lock {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+
+  > main {
+    flex:1;
+  }
+}

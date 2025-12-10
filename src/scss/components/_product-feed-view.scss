@@ -1,0 +1,199 @@
+////
+/// @name Product Feed View
+/// @author Neil Sayers
+///
+////
+
+.page-with-search-result {
+
+
+  .ais-SearchBox {
+    max-width: 450px;
+    margin: 0 auto;
+
+    .ais-SearchBox-submit {
+      left: 8px;
+    }
+
+    input {
+      background-color: $Concrete;
+      width: 100%;
+
+      &::-webkit-search-cancel-button {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+      }
+    }
+
+  }
+
+}
+
+.mobile-filters-filtering {
+  margin: 30px auto;
+  max-width: 500px;
+  display: none;
+  @include lg-up {
+    display: none !important;
+  }
+
+  &--is-open {
+    display: block;
+  }
+}
+
+.mobile-filters-filtering {
+}
+
+.mobile-filters-sorting {
+  background-color: $Concrete;
+  margin-bottom: 44px;
+  padding: 12px 0;
+  border-radius: 12px;
+  text-align: center;
+
+  .sort-holder {
+
+    span {
+      display: block;
+      margin-bottom: 10px;
+      @include font-size( 14, 16 );
+      color: $Jumbo;
+    }
+
+    ul {
+      display: flex;
+      justify-content: center;
+
+      li {
+        span {
+          border-radius: 999px;
+          padding: 4px 12px;
+          border: 1px solid $Silver;
+          background-color: $White;
+          color: $TextGray;
+          cursor: pointer;
+
+          &.selected {
+            border: 1px solid $Abbey;
+            color: $Shark;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+  }
+}
+
+.mobile-filters-filtering-bar {
+  // Remove this to reinstate again
+  display: none;
+  width: 100%;
+  // display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .header {
+    margin-bottom: 0;
+  }
+
+  @include lg-up {
+    display: none;
+  }
+  &--button {
+    float: right;
+  }
+}
+
+.desktop-filters,
+.desktop-sorting {
+  display: none;
+  @include lg-up {
+    display: block;
+    align-self: flex-start;
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.product-feed {
+
+  .filters,
+  .sorting,
+  .product-feed-inner {
+    @include lg-up {
+      margin: 0 12px;
+  	}
+  }
+}
+
+
+.desktop-top-sort {
+
+  margin-bottom: 68px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @include md-down {
+    &.hc-only-desktop {
+      display: none;
+    }
+  }
+
+  &>span {
+    @include font-size( 14, 16 );
+    margin-right: 20px;
+    color: $Jumbo;
+  }
+
+  ul {
+    display: flex;
+    justify-content: center;
+
+    li {
+      margin-right: 10px;
+
+      // Dewi's requirement to not have links for SEO
+      span {
+        border-radius: 999px;
+        padding: 4px 18px;
+        border: 1px solid $Silver;
+        background-color: $White;
+        color: $TextGray;
+        cursor: pointer;
+        display: block;
+        text-align: center;
+
+        &.selected {
+          border: 1px solid $Abbey;
+          color: $Shark;
+          font-weight: 600;
+        }
+      }
+
+      h2 {
+        @include font-size( 14, 16 );
+        font-weight: 400;
+      }
+
+      &:last-of-type {
+        margin-right: 0;
+      }
+
+    }
+
+  }
+
+  .brand-view-container & {
+    margin-top: 20px;
+  }
+
+  .top-sort-by,
+  .top-sort-by__items-list {
+    &--hide-filters {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+////
+/// @name Latest Drops Component
+/// @author Neil Sayers
+///
+////
+
+
+.latest-drops {
+
+  .card {
+    width: 50%;
+
+    @include md-up {
+      width: 33.33333%;
+    }
+
+    @include lg-up {
+      width: 16.666667%;
+    }
+  }
+}

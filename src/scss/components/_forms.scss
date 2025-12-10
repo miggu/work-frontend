@@ -1,0 +1,32 @@
+.form--contact {
+
+	margin-top: 20px;
+
+	fieldset {
+		border: none;
+	}
+	
+	.form__label { 
+		@include font-size( 16, 22 );
+		width: 100%;
+	}
+
+	.form-text,
+	.form-textarea {
+		@include font-size( 16, 22 );
+
+		box-sizing: border-box;
+		width: 100%;
+		border: none;
+		border-bottom: 1px solid $Alto;
+		padding: 20px 10px;
+		margin-bottom: 20px;
+
+	}
+
+	.form-textarea {
+		height: 200px;
+		min-height: 200px;
+	} 
+
+}

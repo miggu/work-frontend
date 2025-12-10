@@ -1,0 +1,118 @@
+////
+/// @name Product Filters on listing page
+/// @author Neil Sayers
+///
+////
+
+
+.filters {
+
+  @include font-size( 14,20 );
+
+  .filter {
+    margin-bottom: 32px;
+
+    ul {
+      line-height: 0;
+      transition: all .3s ease;
+    }
+
+    li {
+      opacity: 0;
+      margin-bottom: 0;
+      transition: all .3s ease;
+
+      span {
+        cursor: pointer;
+        display: block;
+        padding-left: 26px;
+        position: relative;
+        text-decoration: none;
+
+        &:before {
+          content: '';
+          display: block;
+          border-radius: 2px;
+          height: 15px;
+          width: 15px;
+          border: 1px solid $Bombay;
+          position:absolute;
+          left: 0;
+          top: 1px;
+          background-color: $White;
+          transition: background-color .2s ease;
+          transition: height .4s ease;
+        }
+
+        &.selected:before {
+          background-color: $Abbey;
+          border: 1px solid $Abbey;
+        }
+
+        &.selected:after {
+          content: '';
+          border-bottom: 2px solid $White;
+          border-right: 2px solid $White;
+          display: block;
+          height: 6px;
+          left: 7px;
+          margin-top: -5px;
+          position:absolute;
+          top: 9px;
+          transform: rotate(45deg);
+          width: 3px;
+        }
+      }
+    }
+
+    .h4 {
+      font-weight: $semi-bold;
+      position: relative;
+      margin-bottom: 16px;
+      transition: margin-bottom .3s ease;
+
+      &:before,
+      &:after {
+        content: '';
+        display: block;
+        width: 10px;
+        height: 2px;
+        position: absolute;
+        right: 3px;
+        top: 50%;
+        margin-top: -1px;
+        background-color: $Abbey;
+        transform: rotate(0deg);
+        transition: all .4s ease;
+      }
+
+      &:after {
+        transform: rotate(90deg);
+      }
+
+    }
+
+    // This will happen when the items are loaded in.
+    &.open {
+
+      ul {
+        line-height: 2rem;
+        max-height: 300px;
+        overflow-y: scroll;
+
+        li {
+          opacity: 1;
+          margin-bottom: 8px;
+        }
+      }
+
+      .h4:after {
+        transform: rotate(0deg);
+      }
+
+      a:before {
+        height: 15px;
+      }
+    }
+  }
+}

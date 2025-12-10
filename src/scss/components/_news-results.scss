@@ -1,0 +1,33 @@
+/////
+/// @name
+/// @author Miguel Gomez
+////
+
+
+.card {
+
+  &__image--news-link {
+    display: block;
+    position: relative;
+    @include lg-up {
+      width: 50%;
+    }
+  }
+
+
+
+}
+
+
+.home__news-feed .card {
+
+  &__content .card__description {
+    display: none;
+
+    @include lg-up {
+      display:block;
+    }
+  }
+
+
+}

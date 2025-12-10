@@ -1,0 +1,74 @@
+/////
+/// @name Info Panel
+/// @author Miguel Gomez
+////
+
+
+.author {
+
+  &__block .col {
+    padding: 0 12px;
+  }
+
+  &__intro-header {
+    text-align: center;
+  }
+
+  &__avatar {
+    max-width: 260px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    width: 80%;
+  }
+
+  &__social {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    @include font-size(16,21);
+    margin-bottom: 40px;
+
+    li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      justify-content: center;
+    }
+
+    a {
+      padding-left: 10px;
+      color: $Manatee;
+      text-decoration: none;
+    }
+
+  }
+
+  &__name {
+    @include font-size(24, 22);
+    text-align: center;
+  }
+
+  &__role {
+    text-align: center;
+    margin: 10px;
+  }
+
+  &__bio {
+
+    @include md-down {
+      height: 50em;
+      transition: max-height .3s ease;
+      max-height: 8em;
+      overflow: hidden;
+
+      &.open {
+        height: auto;
+        max-height: 50em;
+      }
+
+    }
+
+  }
+
+}

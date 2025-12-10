@@ -1,0 +1,29 @@
+/////
+/// @name Fonts
+/// @author NEIL SAYERS & MIGUEL GOMEZ
+////
+
+// Assistant
+// (Main Typeface for headings and paragraph text )
+// Used as : Assistant Regular (400),  , Assistant SemiBold (600) , Assistant Bold (700)
+
+
+// Barlow Condensed
+// ( Menus Main Categories , some CTA's, sometimes used with outline)
+// Only used as :  Barlow Condensed Medium (500), Barlow Condensed Bold (700)
+
+
+// ONE SINGLE IMPORT
+
+@import url('https://fonts.googleapis.com/css?family=Assistant:400,600,700|Barlow+Condensed:400,500,700');
+
+
+$font-assistant: 'Assistant', sans-serif;
+$font-barlow-condensed : 'Barlow Condensed', sans-serif;
+
+// Font Weights
+
+$regular: 400;
+$medium: 500;
+$semi-bold: 600;
+$bold: 700;

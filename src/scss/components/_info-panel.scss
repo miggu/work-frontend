@@ -1,0 +1,510 @@
+/////
+/// @name Info Panel
+/// @author Miguel Gomez and Neil Sayers
+////
+//
+// .info-panel {
+//  @include font-size(13, 18);
+//
+//   &__card-wrapper {
+//     @include lg-up {
+//       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.15);
+//       border-radius: 6px;
+//       margin: 52px 0;
+//     }
+//   }
+//
+//   > span.h3 {
+//     display: none;
+//     @include lg-up {
+//       display: block;
+//     }
+//   }
+// }
+//
+// // Items only for the overlay at the bottom - info panel on mobile
+//
+// .product__info-panel,
+// .raffle__info-panel {
+//
+//   background-color: $White;
+//   width: 100%;
+//
+//   .info-panel {
+//     background-color: $White;
+//     position: fixed;
+//     top: calc(100% - 68px);
+//     z-index: 60;
+//     left: 0;
+//     right: 0;
+//     -webkit-box-shadow: 0px -1px 7px -2px rgba(0,0,0,0.26);
+//     -moz-box-shadow: 0px -1px 7px -2px rgba(0,0,0,0.26);
+//     box-shadow: 0px -1px 7px -2px rgba(0,0,0,0.26);
+//
+//     .product__info {
+//       display: none;
+//     }
+//
+//     &.open {
+//       top: auto;
+//       bottom: 0;
+//     }
+//
+//     @include lg-up {
+//       position: sticky;
+//       top: 100px;
+//       padding: 0 12px;
+//       box-shadow: none;
+//       z-index: auto;
+//       .product__info {
+//         display: block;
+//       }
+//     }
+//   }
+//
+//   .close-bar {
+//     padding: 10px 24px;
+//     display: flex;
+//     justify-content: flex-end;
+//
+//     button {
+//       border: 0;
+//       background: 0;
+//       line-height: 0;
+//       font-size: 0;
+//       color: transparent;
+//       width: 50px;
+//       height: 50px;
+//       display: block;
+//       position: relative;
+//       &:before,
+//       &:after {
+//         content: '';
+//         display: block;
+//         height: 2px;
+//         width: 30px;
+//         position: absolute;
+//         background-color: $Manatee;
+//         top: 50%;
+//         left: 50%;
+//         margin-left: -15px;
+//         margin-top: -1px;
+//         transform: rotate(45deg);
+//       }
+//       &:after {
+//         transform: rotate(315deg);
+//       }
+//     }
+//   }
+//
+//   @include lg-up {
+//
+//     width: 33.3333%;
+//
+//     .product__info {
+//       display: block;
+//       padding: 0;
+//     }
+//
+//     .info-panel__card-total {
+//       display: none;
+//     }
+//
+//     .close-bar {
+//       display: none;
+//     }
+//
+//     .info-panel {
+//       position: sticky;
+//       right: 0;
+//       top: 100px;
+//       padding: 0 12px;
+//     }
+//   }
+// }
+
+.info-panel__card-wrapper {
+  .info-panel__card {
+    padding: 13px 24px 10px;
+    @include lg-up {
+      padding: 13px 12px 10px;
+    }
+  }
+  .info-panel__card-total {
+    border-top: 1px solid #fefefe;
+    @include lg-up {
+      text-align: center;
+      padding: 13px 18px 10px;
+    }
+  }
+}
+
+.raffle__info-panel {
+  @include lg-up {
+    margin-top: 24px;
+  }
+}
+.product__info-panel {
+  width: 100%;
+
+  @include lg-up {
+    margin-top: 36px;
+  }
+}
+
+.product__info-panel,
+.raffle__info-panel {
+  @include lg-up {
+    width: 33.3333%;
+  }
+}
+
+.info-panel {
+  position: relative;
+  padding: 0;
+  margin-left: -12px;
+  margin-right: -12px;
+
+  @include lg-up {
+    padding: 0 12px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__card-wrapper {
+    margin: 6px 0;
+    padding-bottom: 20px;
+
+    @include lg-up {
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid $Alto;
+      z-index: 1;
+      margin-bottom: 50px;
+      position: relative;
+      overflow-y: hidden;
+    }
+  }
+
+  &__card-total {
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    @include font-size(20);
+    color: $Shark;
+    position: relative;
+    box-shadow: 0 9px 23px -15px rgba(0,0,0,.35);
+
+    @include lg-up {
+
+      height: 68px;
+      background-color: #fff;
+      width: calc(100% - 36px);
+      position: absolute;
+    }
+
+    .size-where {
+      flex: 1 1 auto;
+
+      span {
+        display: block;
+      }
+    }
+
+    .size-price {
+      flex: 0 0 125px;
+      align-items: center;
+      display: flex;
+      justify-content: center;
+
+      @include lg-up {
+        flex: 0 0 90px;
+        display: block;
+      }
+
+      span {
+        @include lg-up {
+          display: block;
+        }
+      }
+
+      .dd-price {
+        margin-left: 5px;
+
+        @include lg-up {
+          margin-left: 0;
+        }
+      }
+
+    }
+
+    .size-collapse {
+      display: none;
+      @include lg-up {
+        flex: 0 0 85px;
+        height: 30px;
+        position: relative;
+        display: block;
+      }
+    }
+
+    .size-dropdown {
+      flex: 0 0 85px;
+
+      .dd-text {
+        @include font-size(18);
+        font-weight: 700;
+      }
+
+      .size-dropdown-area {
+        position: relative;
+
+        span {
+          display: block;
+
+          &.size-dropdown-title {
+            @include font-size(15);
+          }
+
+          &.size-dropdown-touch {
+            padding-right: 30px;
+            position: relative;
+
+            &:hover {
+              left: auto;
+            }
+
+            &:after {
+              position: absolute;
+              border-right: 2px solid $Alto;
+              border-bottom: 2px solid $Alto;
+              width: 10px;
+              height: 10px;
+              content: "";
+              display: block;
+              right: 19px;
+              bottom: 11px;
+              transform: rotate(45deg);
+            }
+          }
+        }
+
+        ul {
+          position: absolute;
+          width: 70px;
+          top: 100%;
+          background-color: $White;
+          box-shadow: 0px 4px 5px -2px rgba(0, 0, 0, 0.27);
+          border-bottom-left-radius: 4px;
+          border-bottom-right-radius: 4px;
+          border: 1px solid $Alto;
+          border-top: 0;
+          left: -999999px;
+
+          li {
+            span {
+              text-decoration: none;
+              display: block;
+              padding: 4px 0;
+              width: 100%;
+              height: 100%;
+              text-align: center;
+              @include font-size(16);
+              cursor: pointer;
+
+              &:hover {
+                background-color: $Concrete;
+              }
+            }
+          }
+        }
+
+        span.size-dropdown-touch:hover {
+          ul {
+            left: 8px;
+          }
+        }
+      }
+    }
+
+    &:before {
+      height: 1px;
+      background-color: rgba(0, 0, 0, 0.09);
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      display: block;
+      content: '';
+
+      @include lg-up {
+        display: none;
+      }
+    }
+  }
+
+  &__scroll {
+    background-color: #fefefe;
+
+    @include lg-up {
+      padding-top: 91px;
+      overflow-y: hidden;
+      max-height: none;
+      background-color: $White;
+    }
+  }
+
+  // Opened info panel
+  &.open &__card-wrapper {
+    top: auto;
+    bottom: 0;
+  }
+
+  // Size grid selector thing...
+
+  &__size-filter {
+    position: relative;
+    bottom: 0;
+    z-index: 8;
+    background-color: $Concrete;
+    padding: 12px 6px;
+
+    @include lg-up {
+      border-bottom: 1px solid $Alto;
+    }
+
+    ul {
+      display: flex;
+      margin: 0;
+
+      li {
+        position: relative;
+        height: 44px;
+        @include font-size(16);
+        display: block;
+        padding-bottom: 12px;
+
+        button {
+          border: 1px solid $Alto;
+          display: block;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-decoration: none;
+          margin: 6px;
+          border-radius: 999px;
+          cursor: pointer;
+          width: calc(100% - 12px);
+          background-color: none;
+
+          &:hover {
+            background-color: #ececec;
+          }
+
+          &.selected {
+            border: 1px solid $Manatee;
+            font-weight: 700;
+            background-color: $White;
+          }
+//241 97 111
+          &.unavailable {
+            background: linear-gradient(
+                to top left,
+                rgba(255, 0, 0, 0) 0%,
+                rgba(255, 0, 0, 0) calc(50% - 0.8px),
+                rgba(241, 97, 111, 1) 50%,
+                rgba(255, 0, 0, 0) calc(50% + 0.8px),
+                rgba(255, 0, 0, 0) 100%
+              ),
+              linear-gradient(
+                to top right,
+                rgba(255, 0, 0, 0) 0%,
+                rgba(255, 0, 0, 0) calc(50% - 0.8px),
+                rgba(241, 97, 111, 1) 50%,
+                rgba(255, 0, 0, 0) calc(50% + 0.8px),
+                rgba(255, 0, 0, 0) 100%
+              ),white
+
+            }
+
+          &.user-size {
+            color: $Terracotta;
+            font-weight: 700;
+          }
+        }
+
+        .size-actions {
+          display: none;
+          width: 100%;
+          position: absolute;
+          top: 100%;
+          background-color: $White;
+          z-index: 10;
+          box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05),
+            0 1px 3px 0 rgba(0, 0, 0, 0.15);
+
+          &:after {
+            bottom: 100%;
+            left: 50%;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+            border-color: rgba(255, 255, 255, 0);
+            border-bottom-color: #ffffff;
+            border-width: 10px;
+            margin-left: -10px;
+          }
+
+          &:before {
+            bottom: 100%;
+            left: 50%;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+            border-color: rgba(255, 255, 255, 0);
+            border-bottom-color: $Alto;
+            border-width: 12px;
+            margin-left: -12px;
+          }
+
+          span {
+            @include font-size(14);
+            margin: 0;
+            border-radius: 0;
+            display: block;
+            padding: 8px;
+            cursor: pointer;
+            border: 0;
+            &:hover {
+              background-color: $Concrete;
+            }
+          }
+        }
+      }
+    }
+
+    ul li:hover .size-actions {
+      display: block;
+    }
+  }
+
+  &__affiliates-list {
+    position: relative;
+    z-index: 6;
+  }
+}
+
+.view-more-affiliates {
+
+   @include lg-up {
+      display: none;
+    }
+
+}

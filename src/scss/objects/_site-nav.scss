@@ -1,0 +1,103 @@
+/////
+/// @name Navigation
+/// @author Miguel Gomez
+///
+////
+
+
+.main-nav {
+  flex-grow: 2;
+  display: none;
+
+  @include lg-up {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  &__top-nav {
+    position: relative;
+  }
+
+  &__top-list {
+    padding: 0 17px;
+  }
+
+  @include lg-up {
+    .main-nav__top-list-item > a {
+      border-bottom: 3px solid transparent;
+      padding-bottom: 26px;
+
+      &:hover {
+        border-bottom: 3px solid $Abbey;
+      }
+    }
+
+    .main-nav__top-list-item.page-sale > a:hover {
+      border-bottom: 3px solid $SalesRed;
+    }
+  }
+
+  li a {
+    text-decoration: none;
+  }
+
+  &__top-list-item > a {
+    padding: 15px;
+    display: inline-block;
+    text-transform: capitalize;
+    font-size: 14px;
+    font-weight: $bold;
+    color: $Abbey;
+    margin-left: 20px;
+  }
+
+  // Special case for sales page
+  .page-sale > a {
+    color: $SalesRed;
+  }
+
+  &__top-list-item  svg {
+    margin: 20px 0 0 0;
+  }
+
+  &__top-list-item:hover {
+    > ul {
+      display: flex;
+    }
+  }
+
+  &__sub-nav-list {
+    display: none;
+    position: absolute;
+    width: 100%;
+    top: 68px;
+    left: 0;
+    background: $White;
+    box-shadow: 0px 5px 5px -3px rgba(0,0,0,0.18);
+
+    &-viewmore {
+      margin: 20px 0;
+    }
+  }
+
+  &__sub-sub-nav-list {
+    margin: 10px 0;
+  }
+
+  &__sub-nav-list-item {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 20px;
+    flex: 1 1 auto;
+  }
+
+  &__sub-sub-nav-list-item {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 20px 0;
+    text-transform: capitalize;
+    &:hover {
+      color: $Manatee;
+    }
+  }
+}

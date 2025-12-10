@@ -1,0 +1,32 @@
+/////
+/// @name Nws Stack columns
+/// @author Neil Sayers
+////
+
+.news-stack {
+
+  .main-col {
+
+    .card {
+      margin-bottom: 40px;
+
+      @include md-up {
+        &__image-link {
+          width: 50%;
+        }
+      }
+    }
+  }
+
+  &.news-stack-centered {
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      @include font-size(16,23);
+
+      @include lg-up {
+        @include font-size(24,30);
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+/////
+/// @name Header
+/// @author Neil Sayers & Rob Watson
+////
+
+// Layout
+main {
+  padding-top: 50px;
+
+  @include lg-up {
+    padding-top: 67px;
+  }
+}
+
+.global-header {
+  position: fixed;
+  width: 100%;
+  z-index: 40;
+  box-sizing: border-box;
+  padding: 10px 0;
+  height: 50px;
+
+  @include md-up {
+  }
+
+  @include lg-up {
+    height: auto;
+    padding: 0;
+  }
+
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 90px;
+    @include lg-up {
+      display: none;
+    }
+  }
+
+  &__logo-link {
+    @include lg-down {
+      position: absolute;
+      left: 50%;
+      margin-left: -30px;
+    }
+  }
+
+  &__search {
+    justify-self: end;
+
+    @include lg-up {
+      flex: 0 0 200px;
+    }
+
+    @include xl-up {
+      flex: 0 0 270px;
+    }
+
+    &__logo {
+      margin: 10px 0 0 0;
+    }
+  }
+  &__search-button {
+    @include lg-up {
+      display: none;
+    }
+  }
+
+  &__search-input {
+    display: none;
+    border: none;
+    border-radius: 10px;
+    width: 70%;
+    color: $Manatee;
+    height: 16px;
+    padding: 10px 10px;
+    margin: 14px 0 0 0;
+    transition: all 0.2s ease-out;
+    float: right;
+
+    &:focus {
+      outline: 0;
+      width: 100%;
+    }
+
+    @include lg-up {
+      display: block;
+    }
+  }
+}
+
+
+.menu-mobile-site__open {
+
+  .burger-holder {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50px;
+    height: 50px;
+    background-color: $White;
+    z-index: 20;
+  }
+}
+
+
+.ss-logo {
+  &--navbar {
+    width: 60px;
+    height: 50px;
+    justify-self: start;
+  }
+}
+
+.global-menu {
+  display: none;
+
+  &--displayed {
+    display: block;
+  }
+}
+
+.global-header__login {
+  margin: 5px;
+  padding: 4px 0 6px 20px;
+  @include lg-up {
+    padding: 22px 0 6px 20px;
+  }
+
+  &-icons {
+    display: flex;
+  }
+}
+
+.global-header__logo {
+  margin: 1px 0 0 0;
+  height: 30px;
+
+  @include md-up {
+    margin: 2px 0 0 0;
+  }
+
+  @include lg-up {
+    margin: 3px 0 2px 0;
+    height: 60px;
+  }
+}
+
+.login-info {
+  display: flex;
+  flex-direction: column;
+}

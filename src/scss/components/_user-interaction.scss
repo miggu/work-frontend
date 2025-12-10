@@ -1,0 +1,94 @@
+////
+/// @name User Interaction
+/// @author Miguel Gomez
+///
+////
+
+.user-interaction {
+  margin-left: auto;
+  svg {
+    margin: 0 10px;
+  }
+}
+
+.like-icon {
+  cursor: pointer;
+}
+
+.reminder-icon,
+.like-icon,
+.facebook-icon {
+  cursor: pointer;
+}
+
+.share-icon {
+  cursor: pointer;
+  position: relative;
+  z-index: 20;
+  left: 100px;
+&.init {
+  animation: runleft-reverse 1s normal forwards ease-in-out;
+}
+  &.runleft {
+    animation: runleft 0.5s normal forwards ease-in-out;
+  }
+}
+
+.social-share {
+  &__box {
+    opacity: 0;
+    display: inline;
+
+    &.init {
+      animation: reveal-reverse 0.5s normal forwards ease-in-out;
+    }
+
+    &.reveal.init {
+      animation: reveal 2s normal forwards ease-in-out;
+    }
+
+    &.reveal-reverse {
+    }
+  }
+}
+
+@keyframes runleft {
+  from {
+    left: 100px;
+  }
+  to {
+    left: 0px;
+  }
+}
+
+@keyframes runleft-reverse {
+  from {
+    left: 0px;
+  }
+  to {
+    left: 100px;
+  }
+}
+
+@keyframes reveal {
+  from {
+  }
+  to {
+    opacity: 1;
+    width: 100%;
+    display: inline;
+  }
+}
+
+@keyframes reveal-reverse {
+  from {
+    opacity: 1;
+    width: 100%;
+    display: inline;
+  }
+  to {
+    opacity: 0;
+    width: 0%;
+    display: none;
+  }
+}

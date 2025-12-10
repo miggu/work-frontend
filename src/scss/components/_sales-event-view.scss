@@ -1,0 +1,51 @@
+////
+/// @name Sales Event Page View
+/// @author Neil Sayers
+///
+////
+
+.event-page-container {
+
+
+  .site-article {
+    width: 100%;
+  }
+
+  p {
+    @include font-size(14,18);
+    margin-bottom: 24px;
+  }
+
+  h2.alt-type {
+    margin-bottom: 12px;
+  }
+
+  .event-page-hide {
+    display: none;
+  }
+
+
+
+  // Carousel bits and bobs...
+  .slick-track {
+    padding: 0 14px;
+    @include lg-up {
+      padding: 0;
+    }
+  }
+
+}
+
+.site-container .event-text-block {
+  padding: 0 12px;
+}
+
+.site-container.full-bleed-mobile .event-text-block {
+  width: calc(100% - 48px);
+  padding: 0 24px;
+
+  @include lg-up {
+    width: 50%;
+    padding: 0;
+  }
+}

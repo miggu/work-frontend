@@ -1,0 +1,92 @@
+/////
+/// The social icons in the footer
+/// @name Social Icons
+/// @author Rob Watson
+////
+
+.global-social {
+
+	display: flex;
+	justify-content: space-between;
+	max-width: 240px;
+	margin: 0 auto;
+
+	&__item {
+
+		margin: 0;
+		@include lg-up {
+			margin-bottom: 24px;
+		}
+	}
+
+	&__link {
+		display: inline-block;
+		height: 24px;
+		width: 24px;
+	}
+
+	&__icon {
+
+		fill: $Bombay;
+		height: 100%;
+		stroke: $Bombay;
+		width: 100%;
+
+		&--instagram {
+
+			&:focus,
+			&:hover,
+			&:active {
+				fill: $Instagram;
+				stroke: $Instagram;
+			}
+
+		}
+
+		&--twitter {
+
+			&:focus,
+			&:hover,
+			&:active {
+				fill: $Twitter;
+				stroke: $Twitter;
+			}
+
+		}
+
+		&--facebook {
+
+			&:focus,
+			&:hover,
+			&:active {
+				fill: $Facebook;
+				stroke: $Facebook;
+			}
+
+		}
+
+		&--youtube {
+
+			&:focus,
+			&:hover,
+			&:active {
+				fill: $YouTube;
+				stroke: $YouTube;
+			}
+
+		}
+
+
+
+
+
+	}
+
+	@include lg-up {
+
+		flex-direction: column;
+		flex-grow:1;
+		text-align: inherit;
+	}
+
+}

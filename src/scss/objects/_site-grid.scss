@@ -1,0 +1,202 @@
+/////
+/// @group Site Grid
+/// @author Rob Watson
+////
+
+.site-container {
+	position: relative;
+	margin: 0 auto;
+	box-sizing: border-box;
+	padding: 40px 24px;
+
+	&.full-bleed-mobile {
+		padding: 40px 0;
+		@include md-up {
+			padding: 40px 24px;
+		}
+	}
+
+	&.full-bleed {
+		padding: 40px 0;
+		max-width: none;
+	}
+
+	&.no-padding {
+		padding: 0 24px;
+	}
+
+	&.no-padding-mobile {
+		padding:0;
+		
+		@include lg-up {
+			padding: 0 24px;
+		}
+	}
+
+	&.no-padding-top {
+		padding-top: 0;
+	}
+
+	&.no-padding-bottom {
+		padding-bottom: 0;
+	}
+
+	&.less-padding-top {
+		padding-top: 18px;
+	}
+
+	&.less-padding-bottom {
+		padding-bottom: 18px;
+	}
+
+	&.more-padding-top {
+		padding-top: 52px;
+	}
+
+	&.more-padding-bottom {
+		padding-bottom: 52px;
+	}
+
+	@include md-down {
+		&.no-padding-top-mobile {
+			padding-top: 0;
+		}
+
+		&.no-padding-bottom-mobile {
+			padding-bottom: 0;
+		}
+
+		&.less-padding-top-mobile {
+			padding-top: 8px;
+		}
+
+		&.less-padding-bottom-mobile {
+			padding-bottom: 8px;
+		}
+	}
+
+
+	@include lg-up {
+	max-width: 1160px;
+	}
+
+	&--post {
+
+		padding-left: 0;
+		padding-right: 0;
+		padding-top: 24px;
+
+		@include lg-up {
+			padding-top: 40px;
+		}
+
+		.post__header {
+			max-width: 680px;
+			margin: 0 auto 10px;
+			@include lg-up {
+				margin-top: -90px;
+			}
+		}
+
+		.page-builder > * {
+			max-width: 632px;
+			margin-left: auto;
+			margin-right: auto;
+
+			&:first-child {
+				margin-top: 12px;
+			}
+		}
+
+		.page-builder .page-builder__imagefullbleed,
+		.page-builder .page-builder__videofullbleed,
+		.page-builder .page-builder__listicle {
+			max-width: 1160px;
+			margin-left: -12px;
+			margin-right: -12px;
+			@include xl-up {
+				margin-left: 12px;
+				margin-right: 12px;
+			}
+		}
+
+		.page-builder .page-builder__youtube {
+			max-width: 1160px;
+			margin-left: -12px;
+			margin-right: -12px;
+			@include md-up {
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
+
+		.page-builder .page-builder__popstyles {
+			max-width: 632px;
+			margin-left: -12px;
+			margin-right: -12px;
+			@include md-up {
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
+	}
+}
+
+
+// .grid {
+// 	box-sizing: border-box;
+// 	display: grid;
+// 	justify-items: end;
+// 	grid-template-columns: 100%;
+//
+// 	&--header {
+// 		grid-template-columns: repeat( 2, 50% );
+// 	}
+//
+//
+// 	// these sizes scale down from big to small viewport
+//
+// 	&--2 {
+// 		@include md-up {
+// 			grid-template-columns: repeat( 2, 50%  );
+// 		}
+// 	}
+//
+// 	&--3 {
+// 		@include md-up {
+// 			grid-template-columns: repeat( 3, 33%  );
+// 		}
+// 	}
+//
+// 	&--4 {
+// 		@include sm-up {
+// 			grid-template-columns: repeat( 2, 50%  );
+// 		}
+//
+// 		@include md-up {
+// 			grid-template-columns: repeat( 3, 33%  );
+// 		}
+//
+// 		@include lg-up {
+// 			grid-template-columns: repeat( 4, 25% );
+// 		}
+//
+// 	}
+//
+//
+//
+// 	// these sizes scale up
+//
+//
+// 	&--2mob {
+// 		@include sm-down {
+// 			grid-template-columns: repeat( 2, 50%  );
+// 		}
+//
+// 		@include lg-up {
+// 			grid-template-columns: repeat( 6, 17%  );
+// 		}
+//
+// 	}
+//
+// }

@@ -1,0 +1,129 @@
+////
+/// @author Rob Watson
+/// @group Tools
+///
+
+
+
+/// Media query for a max size of $screen-sm-min set inside settings > breakpoints
+/// @example .foo { @include sm-up {...} }
+/// @require settings/_breakpoints.scss
+@mixin sm-up {
+  @media (min-width: #{$screen-sm-min}) {
+    @content;
+  }
+}
+
+/// Media query for a max size of $screen-md-min set inside settings > breakpoints
+/// @example .foo { @include md-up {...} }
+/// @require settings/_breakpoints.scss
+@mixin md-up {
+  @media (min-width: #{$screen-md-min}) {
+    @content;
+  }
+}
+
+/// Media query for a max size of $screen-lg-min set inside settings > breakpoints
+/// @example .foo { @include lg-up {...} }
+/// @require settings/_breakpoints.scss
+@mixin lg-up {
+  @media (min-width: #{$screen-lg-min}) {
+    @content;
+  }
+}
+
+/// Media query for a max size of $screen-xl-min set inside settings > breakpoints
+/// @example .foo { @include xl-up {...} }
+/// @require settings/_breakpoints.scss
+@mixin xl-up {
+  @media (min-width: #{$screen-xl-min}) {
+    @content;
+  }
+}
+
+
+/// It is unlikely that you'll ever use this as you should be building the site with a mobile up approach. Therefore phone portrait should be the default, with styles then overwritten down the cascade using the mixins below.
+///
+/// $screen-xs-min set inside settings > breakpoints
+/// @example .foo { @include xs-down; }
+/// @require settings/_breakpoints.scss
+@mixin xs-down {
+  @media (max-width: #{$screen-xs-min}) {
+    @content;
+  }
+}
+
+/// Media query for a max size of $screen-sm-max set inside settings > breakpoints
+/// @example .foo { @include sm-down {...} }
+/// @require settings/_breakpoints.scss
+@mixin sm-down {
+  @media (max-width: #{$screen-sm-max}) {
+    @content;
+  }
+}
+
+/// Media query for a max size of $screen-md-max set inside settings > breakpoints
+/// @example .foo { @include md-down {...} }
+/// @require settings/_breakpoints.scss
+@mixin md-down {
+  @media (max-width: #{$screen-md-max}) {
+    @content;
+  }
+}
+
+/// Media query for a max size of $screen-lg-max set inside settings > breakpoints
+/// @example .foo { @include lg-down {...} }
+/// @require settings/_breakpoints.scss
+@mixin lg-down {
+  @media (max-width: #{$screen-lg-max}) {
+    @content;
+  }
+}
+
+/// Media query for a max size of $screen-xl-max set inside settings > breakpoints
+/// @example .foo { @include xl-down {...} }
+/// @require settings/_breakpoints.scss
+@mixin xl-down {
+  @media (max-width: #{$screen-xl-max}) {
+    @content;
+  }
+}
+
+
+
+
+/// @name Clear Fix
+/// @example .foo { @include cf; }
+@mixin cf {
+  &:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+
+
+
+
+/// @name Font Size and Line Height
+/// @example .foo { @include font-size(12,22); }
+/// @parameter font-size This should be unitless
+/// @parameter line-height This should be unitless
+@mixin font-size($sizeValue: 1.6, $line: $sizeValue * 1.5) {
+  font-size: ($sizeValue * 1) + px;
+  line-height: ($line * 1) + px;
+  font-size: ($sizeValue / 10) + rem;
+  line-height: ($line / 10) + rem;
+}
+
+
+/// @name Color and Opacity
+/// @example .foo { @include rgba($Black,0.5); }
+/// @parameter color This can be a hex or rgb color OR a variable
+/// @parameter opacity This is a decimal from 0 to 1 (the 'a' part of rgba)
+// Colour and transparency
+@mixin rgba($color, $opacity: 1) {
+  background-color: $color; /* Fallback included here */
+  background-color: rgba($color, $opacity);
+}

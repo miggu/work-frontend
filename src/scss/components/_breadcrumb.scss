@@ -1,0 +1,38 @@
+.breadcrumbs {
+	
+
+	font-family: Assistant,sans-serif;
+	color: $Jumbo;
+	list-style-type: none;
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+@include font-size(14,20);
+	li {
+		margin-left: 10px;  
+		&:before { 
+			content: '/'; 
+			margin-right: 10px;
+		}
+
+		&:first-child { 
+			margin-left: 0;  
+			&:before{
+				content: ''; 
+				margin-right: 0;
+			}
+		}
+
+		a {
+			text-decoration: none;
+			&:first-child {  color: $Manatee; }
+		}
+	}
+
+	@include lg-up {
+		margin-top: 10px;
+		@include font-size(16,22);
+		
+	}
+
+}

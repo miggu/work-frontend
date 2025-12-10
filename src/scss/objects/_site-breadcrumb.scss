@@ -1,0 +1,19 @@
+/////
+/// @name Breadcrumb
+/// @author Neil Sayers
+////
+
+// Layout
+.breadcrumb {
+  text-align: center;
+  display: none;
+
+  a {
+    text-decoration: none;
+  }
+
+  @include lg-up {
+    display: block;
+    padding: 24px;
+  }
+}

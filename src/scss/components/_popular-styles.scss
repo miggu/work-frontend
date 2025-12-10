@@ -1,0 +1,18 @@
+////
+/// @name Popular Styles Component
+/// @author Neil Sayers
+///
+////
+.popular-styles , .upcoming-drops {
+
+  h2 {
+    padding-left: 24px;
+    padding-right: 24px;
+
+    @include md-up {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+}

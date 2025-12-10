@@ -1,0 +1,100 @@
+////
+/// @name Product View
+/// @author Miguel Gomez
+///
+////
+
+.a {
+  display: block;
+}
+
+.product {
+  &__title {
+    margin: 20px 0 6px;
+
+    @include md-up {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__header,
+  &__info {
+    padding: 0 12px;
+  }
+
+  &__header-row {
+    margin: 6px 0;
+    display: flex;
+    @include font-size(14, 18);
+
+    @include md-up {
+      margin: 26px 0;
+    }
+  }
+
+  &__header-text {
+    width: 70%;
+    @include lg-up {
+      width: 80%;
+    }
+  }
+
+  &__amount {
+    &--strikethrough {
+      text-decoration: line-through;
+      color: $Manatee;
+      margin: 0 6px 0 0 ;
+    }
+  }
+
+  &__amount-sale {
+    margin-left: 6px;
+    color: $Terracotta;
+    font-weight: 800;
+  }
+
+  &__price {
+    font-weight: 800;
+    color: $Shark;
+  }
+
+  &__stylecode {
+  }
+
+  &__body {
+    @include lg-up {
+      margin-top: 20px;
+      display: flex;
+    }
+  }
+
+  &__trunk {
+    width: 100%;
+    @include lg-up {
+      width: 66.666666%;
+
+      .product__info {
+        // display: none;
+      }
+    }
+
+    .page-builder {
+
+      
+    }
+
+  }
+
+  &__user-interaction {
+    margin-left: auto;
+
+    svg {
+      margin: 0 10px;
+    }
+  }
+
+  &__viewmoreofbrand {
+
+  }
+
+}

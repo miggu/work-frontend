@@ -1,0 +1,49 @@
+.stock-status {
+  &__label {
+    color: $Orange;
+
+    &--in-stock {
+      color: $Fern;
+    }
+
+    &--sold-out {
+      color: $Terracotta;
+    }
+
+    &--in-store-only,
+    &--in-store-first,
+    &--in-store,
+    &--raffle {
+      color: $Gold;
+    }
+  }
+  &__label-highlight {
+    padding: 1px 10px;
+    @include font-size(14, 18);
+    border-radius: 999px;
+    display: inline-block;
+    background-color: $OrangeLight;
+    border: 1px solid $Orange;
+    min-width: 45px;
+    text-align: center;
+    margin-top: 5px;
+
+    &--in-stock {
+      border: 1px solid $Fern;
+      background-color: $FernLight;
+    }
+
+    &--sold-out {
+      background-color: $TerracottaLight;
+      border: 1px solid $Terracotta;
+    }
+
+    &--in-store-only,
+    &--in-store-first,
+    &--in-store,
+    &--raffle {
+      border: 1px solid $Gold;
+      background-color: $LightYellow;
+    }
+  }
+}

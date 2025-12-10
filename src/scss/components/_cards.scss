@@ -1,0 +1,190 @@
+/////
+/// @name Cards
+/// @author Miguel Gomez
+////
+
+
+.card {
+  box-sizing: border-box;
+  color: $Abbey;
+  position: relative;
+	padding: 0 12px;
+
+  &__content {
+    box-sizing: border-box;
+    margin: 14px 0 30px;
+
+    @include lg-up {
+      margin: 0;
+    }
+
+
+    p {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      -ms-word-break: break-all;
+      word-break: break-all;
+      word-break: break-word;
+      -ms-hyphens: auto;
+      -moz-hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      @include font-size(14,20)
+
+
+      @include lg-up {
+        margin: 10px 0px;
+      }
+		}
+
+		a {
+			text-decoration: none;
+      @include font-size(14,20)
+		}
+
+
+    &--product {
+      @include lg-up {
+      margin-top: 12px;
+      margin-bottom: 12px;
+      }
+
+    }
+
+    &--news {
+      @include md-up {
+        margin-left: 20px;
+        padding: 0;
+        width: 50%;
+      }
+    }
+
+    &--raffle {
+      @include md-up {
+        margin-left: 20px;
+        padding: 0;
+        width: 50%;
+      }
+    }
+
+		&--product-link {
+      font-size: 1.4rem;
+      line-height: 2rem;
+      color : $Manatee;
+      font-weight: 600;
+		}
+
+  }
+
+
+
+  &--news {
+    @include md-up {
+      display: flex;
+    }
+  }
+
+  &--raffle {
+    @include md-up {
+      display: flex;
+    }
+    .user-interaction {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+    .card__header {
+      @include lg-up {
+        padding-right: 45px;
+      }
+    }
+  }
+
+  &__main-link {
+    text-decoration: none;
+  }
+
+  &__header {
+    color: $Abbey;
+    margin-top: 0;
+
+    &.h3 {
+      padding-bottom: 10px;
+      min-height: 45px;
+      text-align: left;
+    }
+
+    &.h4 {
+      padding-bottom: 6px;
+    }
+
+    &--product-link {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 20px;
+      font-size: 1.4rem;
+      line-height: 2rem;
+    }
+
+  }
+
+  &__description {
+    color: $Manatee;
+    @extend .hc-only-desktop;
+  }
+
+  &__date {
+    color: $Manatee;
+    text-transform: capitalize;
+    @include font-size(14,18)
+  }
+
+  &__image-link {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 1px;
+      padding-bottom: 59.25%;
+    }
+
+    img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 4px;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &--advert {
+    padding: 0;
+    margin: 30px 0;
+     @include md-up {
+        margin: 0;
+      }
+
+  }
+
+  .cta {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+  }
+
+  &__distributed {
+    flex-basis: 0;
+    flex: 1 1 0px;
+  }
+}

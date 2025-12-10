@@ -1,0 +1,367 @@
+/////
+/// @name
+/// @author Miguel Gomez
+////
+
+input[type="search"] {
+  -moz-appearance: none; /* older firefox */
+  -webkit-appearance: none; /* safari, chrome, edge and ie mobile */
+  appearance: none; /* rest */
+}
+
+button[type="reset"] {
+  -moz-appearance: none; /* older firefox */
+  -webkit-appearance: none; /* safari, chrome, edge and ie mobile */
+  appearance: none; /* rest */
+  border: none;
+  background: none;
+}
+button[type="submit"] {
+  -moz-appearance: none; /* older firefox */
+  -webkit-appearance: none; /* safari, chrome, edge and ie mobile */
+  appearance: none; /* rest */
+  border: none;
+  background: none;
+}
+
+button[type="reset"]::hover {
+  border: 1px solid green;
+}
+
+.search-panel {
+  margin: 24px;
+
+  &__list-link {
+    display: none;
+  }
+
+  &__close {
+    position: absolute;
+    right: 10px;
+  }
+
+  &__list-item {
+    height: 35px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    margin: 30px 0;
+    width: 90%;
+  }
+
+  &__description {
+    margin-left: 20px;
+    margin-top: 7px;
+  }
+
+  &__description-heading {
+    font-size: 14px;
+    color: $Abbey;
+    font-weight: 600;
+  }
+
+  &__link {
+    height: 100%;
+    margin-right: 30px;
+    text-decoration: none;
+  }
+  &__image {
+    height: 100%;
+    max-width: none;
+    mix-blend-mode: multiply;
+  }
+
+  &__suggestions-message {
+    display: none;
+    float: left;
+    text-transform: capitalize;
+    font-size: 14px;
+    margin: 10px 10px 0 0;
+    @include lg-up {
+      display: block;
+    }
+  }
+
+  &__suggestions {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 0;
+    .btn {
+      flex: 0 0 auto;
+    }
+  }
+
+  &__results {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    transition: 1s ease-in;
+
+    .btn--view-more {
+      display: inline-block;
+    }
+  }
+
+  &__selector {
+    display: flex;
+    li {
+      margin: 10px;
+    }
+  }
+
+  &__refine {
+    margin-top: 20px;
+
+    &__list-item {
+      @include font-size(16, 20);
+      display: inline-block;
+      margin-right: 20px;
+      cursor: pointer;
+    }
+  }
+
+  &__wrapper--products {
+    flex: 0 0 auto;
+    width: 50vh;
+  }
+
+  &__wrapper--news {
+    flex: 0 0 auto;
+    width: 50vh;
+  }
+
+  &__noresults {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    resize: both;
+    overflow: auto;
+    &-title {
+      color: $Abbey;
+      @include font-size(32, 26)
+    }
+    &-searchterm {
+      color: $Jumbo;
+      margin: 10px;
+    }
+  }
+
+  &__ios-close {
+    @extend .hc-only-mobile;
+  }
+
+  &__closeme {
+    cursor: pointer;
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    @extend .hc-only-desktop;
+  }
+
+  &__scroll-div {
+    display: flex;
+    flex-wrap: nowrap;
+    transition: 0.2s ease-in;
+  }
+
+  // Modifiers
+
+  &--article .scroll-div {
+    transform: translateX(-50%);
+
+    @include lg-up {
+      transform: translateX(0px);
+    }
+  }
+
+  &--releasedates .scroll-div {
+    transform: translateX(1px);
+  }
+
+  // THIS WILL TARGET SEARCH ON HEADER DESTKTOP
+
+  &--in-header {
+    margin: 0;
+    display: none;
+    @include lg-up {
+      display: block;
+    }
+
+    .search-panel__content {
+      background: $White;
+      box-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.18);
+      position: absolute;
+      width: 100%;
+      top: 67px;
+      left: 0;
+      display: none;
+      &--active {
+        display: block;
+      }
+    }
+
+    .cancel-aux {
+      display: none;
+    }
+
+    .search-panel__wrapper--news {
+      width: unset;
+    }
+
+    .search-panel__refine {
+      display: flex;
+    }
+
+    .search-panel__refine__list-item {
+      width: 50%;
+      @include font-size(16, 20);
+    }
+
+    .search-panel__link {
+      color: $Abbey;
+    }
+
+    .search-panel__list-link {
+      display: inline-block;
+      margin: 20px 0 40px 0;
+    }
+
+    .search-panel__wrapper--products {
+      width: 350px;
+    }
+
+    .search-panel__suggestions {
+      width: 120%;
+    }
+
+    .ais-SearchBox-submit {
+      left: 69px;
+      top: 26px;
+
+      @include xl-up {
+        left: 89px;
+      }
+    }
+
+    .ais-SearchBox-input {
+      text-indent: 26px;
+      display: none;
+      border: none;
+      border-radius: 10px;
+      width: 70%;
+      color: #949495;
+      height: 40px;
+      padding: 10px 10px;
+      margin: 14px -5px 0;
+      float: right;
+      @include font-size(14, 20) @include lg-up {
+        display: block;
+      }
+    }
+    // Using keyframe animations instead of transition animations
+    // becasue react does a rerender and loses focus of element.
+    &__active {
+      .ais-SearchBox-submit {
+        left: 6px;
+        animation: animateSearchButton .2s forwards;
+
+        @keyframes animateSearchButton {
+          from { left: 89px; }
+          to { left: 6px; }
+        }
+      }
+      .ais-SearchBox-input {
+        outline: 0;
+        width: 100%;
+        animation: animateSearchBox .2s forwards;
+
+        @keyframes animateSearchBox {
+          from { width: 70%; }
+          to { width: 100%; }
+        }
+      }
+    }
+
+    .aux {
+      margin: 0 auto;
+      width: 60%;
+    }
+
+    .cancel-aux {
+      position: absolute;
+      right: 45px;
+      top: 35px;
+      cursor: pointer;
+    }
+
+    .btn--tag {
+      background-color: $Concrete;
+      &:hover {
+        background: $Alto;
+      }
+    }
+  }
+}
+
+// Overriding Algolia UI (Special naming convention)
+
+.ais-SearchBox {
+  &-input {
+    height: 35px;
+    border: none;
+    border-radius: 10px;
+    padding: 20px 40px;
+    width: 75%;
+    color: $Abbey;
+    @include font-size(16, 20);
+  }
+
+  &-form {
+    position: relative;
+  }
+
+  &-reset {
+    position: absolute;
+    left: 62%;
+    top: 12px;
+  }
+
+  &-submit {
+    position: absolute;
+    left: 0px;
+    top: 12px;
+  }
+}
+
+#test1 {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.ais-SearchBox-form:focus .ais-SearchBox-submit {
+  border: 1px solid red;
+}
+
+.search-overlay {
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 20;
+  overflow: hidden;
+  display: none;
+  &--active {
+    display: block;
+  }
+}

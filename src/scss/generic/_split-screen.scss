@@ -1,0 +1,46 @@
+/////
+/// A special kind of page layout using flex
+/// @group Split Screen stuff
+/// @author Neil Sayers
+////
+
+
+.split-screen {
+
+  @include md-up {
+    display: flex;
+  }
+
+}
+
+.split-inner {
+  flex: 1;
+  padding: 12px 24px;
+  display: flex;
+
+  @include md-up {
+    max-width: 532px;
+
+    .split-left,
+    .split-right {
+      padding: 24px;
+    }
+  }
+}
+
+@include md-up {
+
+  .split-left {
+    flex: 1;
+    background-color: #e4e5e9;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .split-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+}

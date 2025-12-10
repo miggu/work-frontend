@@ -1,0 +1,57 @@
+/////
+/// @name Pagination
+/// @author Neil Sayers
+////
+
+// Layout
+
+.ais-Pagination {
+
+  ul {
+    text-align: center;
+
+    li {
+      display: inline-block;
+    }
+  }
+}
+
+.ais-Pagination-list--noRefinement {
+  display: none;
+}
+
+.ais-Pagination-link {
+  @include font-size(14, 18);
+  color: $Ivory;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 4px 9px;
+  margin: $spacing-xs;
+  display: inline-block;
+  cursor: pointer;
+
+  background-color: transparent;
+  color: $Bombay;
+  font-weight: $bold;
+  border: 2px solid $Bombay;
+  transition: color 2s;
+
+  &:hover,
+  &--selected{
+    transition: all 0.3s ease;
+    color: $Abbey;
+    border: 2px solid $Abbey;
+  }
+}
+
+.ais-Pagination-item--separator .ais-Pagination-link--disabled {
+  &, &:hover {
+    color: $Abbey;
+    border: none;
+    padding: 4px 3px;
+  }
+}
+
+.pagination {
+  padding: 30px 0 0;
+}

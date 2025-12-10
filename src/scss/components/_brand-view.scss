@@ -1,0 +1,171 @@
+////
+/// @name Brand view
+/// @author Miguel Gomez
+///
+////
+
+.brand {
+
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    &--header {
+      width: 70px;
+      height: auto;
+      @include md-up {
+        width: auto;
+        height: 80px;
+      }
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+  }
+  &__single {
+    font-size: 40px;
+    text-align: center;
+  }
+
+  &-page-title {
+    display: flex;
+
+    h1 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: auto
+    }
+
+    .user-interaction {
+      z-index: 10;
+    }
+  }
+
+  &-description {
+    @include md-up {
+      margin-left: -12px;
+      margin-right: -12px;
+    }
+
+    > * {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+
+  &--section-select {
+
+    & > * {
+      width: auto;
+      display: inline-block;
+    }
+    .btn {
+      margin-left: 12px;
+      margin-right: 12px;
+    }
+  }
+
+  // Link on the brand grid layout...
+  &__link {
+
+    @include font-size(12)
+    position: relative;
+    text-align: center;
+    margin-bottom: 30px;
+
+    h2 {
+      margin-top: 12px;
+      font-weight: 400;
+      color: $Manatee;
+      @include font-size(16)
+    }
+
+    &-inner {
+      padding: 0 18px;
+    }
+
+  }
+
+}
+
+.three-items {
+
+  h2 {
+    @include md-down {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+
+  .three-item-holder {
+    @include md-up {
+      display: flex;
+      margin-left: -12px;
+      margin-right: -12px;
+    }
+
+    .card {
+
+      flex-direction: row;
+      width: 100%;
+
+      @include md-up {
+        flex-direction: column;
+        width: 33.333%;
+      }
+
+      > * {
+        width: 100%;
+      }
+
+      .card__content--news {
+        margin-left: 0;
+      }
+
+
+      .card__date {
+        margin: 0;
+      }
+
+      .card__header {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        padding: 0;
+        margin-bottom: 5px;
+        overflow: hidden;
+        /* autoprefixer: off */
+        -webkit-box-orient: vertical;
+
+
+      }
+
+      .user-interaction {
+        display: none;
+      }
+
+    }
+
+  }
+
+}
+
+.subbrandlist {
+  
+  column-count: 2;
+  padding: 0 12px;
+  @include md-up {
+  column-count: 4;
+  padding: 0;
+  }
+
+  &__item {
+    @include font-size(14)
+    text-decoration: none; 
+  }
+}

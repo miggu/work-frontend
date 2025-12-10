@@ -1,0 +1,20 @@
+{
+    "webcredentials": 
+    {
+        "apps": ["B8D5AT4NE4.co.uk.thesolesupplier.applications.SoleSupplier",
+                    "B8D5AT4NE4.co.uk.thesolesupplier.beta.applications.SoleSupplier"]
+    },
+    "applinks": 
+    {
+        "apps": [],
+        "details": [{
+            "appID": "B8D5AT4NE4.co.uk.thesolesupplier.applications.SoleSupplier",
+            "paths": ["/register/confirmation", "/reset-password"]},
+            {
+            "appID": "B8D5AT4NE4.co.uk.thesolesupplier.beta.applications.SoleSupplier",
+            "paths": [
+                "/register/confirmation", "/reset-password"
+            ]
+        }]
+    }
+}

@@ -1,0 +1,145 @@
+/////
+/// @name
+/// @author Miguel Gomez
+////
+
+.global-footer {
+	box-sizing: border-box;
+	padding: 48px 6px;
+
+	@include lg-up {
+
+		padding: 48px $spacing-m;
+	}
+
+	position: relative;
+
+	.global-container {
+
+		@include lg-up {
+
+			display: flex;
+		}
+	}
+
+	&__links {
+		margin: 25px 20px;
+		@extend .flex;
+
+		@include lg-up {
+			margin: 0px;
+			display: block;
+			flex-grow: 2;
+
+		}
+
+		a {
+
+			cursor: pointer;
+
+			@include lg-up {
+				background: transparent;
+				margin: 0;
+				display: block;
+				padding: $spacing-xs 0;
+				color: $White;
+				font-size: 14px;
+				border: 0;
+			}
+		}
+	}
+
+
+	&__address {
+		li {
+			font-size: 14px;
+			padding: 3px 0;
+		}
+
+		address {
+			@include font-size(14,20);
+			padding: 3px 0;
+
+		}
+		@extend .hc-only-desktop;
+
+		@include lg-up {
+			flex-grow:3;
+		}
+
+	}
+
+	&__copyright {
+		@include font-size(12,18);
+		text-align: center;
+		@include lg-up {
+			text-align: left;
+			margin-top: 50px;
+		}
+
+  }
+
+	// this should go into the app store partial
+	&__appstorewrapper {
+
+		display: flex;
+		flex-direction: column-reverse;
+
+		a, p {
+			margin: 0 auto 20px;
+		}
+
+		@include md-up {
+			flex-direction: column-reverse;
+		}
+
+		@include lg-up {
+			margin: 0;
+
+			a, p {
+				margin: 0 0 20px;
+			}
+		}
+	}
+
+  &__appstoretext {
+		@include font-size(14,20);
+		// dont make it fluid! width: 35%;
+		width: 240px;
+		text-align: center;
+
+		@include md-up {
+
+		}
+
+		@include lg-up {
+			font-size: 14px;
+			width: 300px;
+			margin: 0 0 20px 0;
+			text-align: left;
+
+		}
+
+  }
+
+
+	&__separator {
+		margin: 50px 0 0 0;
+		@include lg-up {
+			 flex-grow: 2;
+			 margin: 0;
+		}
+	}
+
+}
+
+
+// Create another app-store module partial
+
+.app-store {
+		img {
+			float: right;
+		}
+}
+
+@import 'site-footer-social';

@@ -1,0 +1,28 @@
+/////
+/// @name advert
+/// @author Miguel Gomez
+////
+//
+
+.advert {
+
+  &__size {
+    .card {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__placement {
+    &--release-dates {
+      
+      img {
+          max-height: 80px;
+          width: 100%;
+        @include md-up {
+        max-height: 200px;
+        width: 100%;
+        }
+      }
+    }
+  }
+}

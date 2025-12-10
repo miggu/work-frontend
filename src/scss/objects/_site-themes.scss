@@ -1,0 +1,15 @@
+/// @name Themes
+/// Themes should be numbered or named, but not after the current colour. The colour might be grey at this moment in time but in 3 months time it could be changed to blue, this would make the name confusing.
+
+.ss-theme {
+
+	&--primary {
+		background-color: $Concrete;
+	}
+
+	&--secondary {
+		background-color: $Abbey;
+		color: $Bombay;
+	}
+
+}

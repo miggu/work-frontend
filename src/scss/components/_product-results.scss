@@ -1,0 +1,48 @@
+/////
+/// @name
+/// @author Miguel Gomez
+////
+
+.home__products .card {
+  width: 50%;
+
+  @include md-up {
+    width: 33.33333%;
+  }
+
+  @include lg-up {
+    width: 16.6667%;
+    padding-bottom: 0;
+  }
+
+  &__content {
+    margin: 12px 0;
+  }
+}
+
+.product-feed-grid .card {
+  width: 50%;
+
+  @include md-up {
+    width: 33.333333%;
+
+  }
+
+  @include lg-up {
+    width: 25%;
+
+  }
+}
+
+.product-feed-grid-4col .card {
+
+  @include lg-up {
+    width: 25%;
+  }
+}
+
+
+.product-feed .user-interaction {
+  position: relative;
+  left: -15px;
+}

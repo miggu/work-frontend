@@ -1,0 +1,38 @@
+.amp-mode-touch {
+
+	.page-builder{
+
+		&__youtube,
+		&__vimeo,
+		&__facebookvideo {
+
+			&:before { padding: 0; }
+		}
+
+
+		.instagram-embed {
+			border-radius: 3px;
+			border: 1px solid rgb(219, 219, 219);
+		}
+
+	}
+
+}
+
+.amp-mode-mouse {
+
+	.page-builder {
+
+		.instagram-amp-embed {
+			border-radius: 3px;
+			border: 1px solid rgb(219, 219, 219);
+			margin: 18px auto 36px;
+		}
+
+		.twitter-amp-embed {
+			margin: 18px auto 36px;
+		}
+
+	}
+
+}

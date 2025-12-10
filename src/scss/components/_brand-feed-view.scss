@@ -1,0 +1,253 @@
+////
+/// @name Brand feed view
+/// @author Neil Sayers
+///
+////
+
+
+.all-brands-grid {
+
+  @include md-down {
+    &.site-container.full-bleed-mobile {
+      padding-top: 0;
+    }
+  }
+
+  .flex {
+    border-top: 1px solid $Concrete;
+    @include md-up {
+      border-top: 0;
+    }
+  }
+
+  .brand__item {
+    position: relative;
+    width: 100%;
+
+    @include md-up {
+      width: 20%;
+      margin-bottom: 18px;
+    }
+
+  }
+
+  .brand__link {
+    display: block;
+    margin-bottom: 0;
+    padding: 0 12px;
+    border-bottom: 1px solid $Concrete;
+
+    @include md-up {
+      height: 100%;
+      border-bottom: 0;
+    }
+
+    h2 {
+      @include font-size( 20 );
+      display: flex;
+      position: relative;
+      margin-top: 0;
+
+      @include md-up {
+        @include font-size( 16 );
+        margin-top: 12px;
+      }
+
+      span {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+    }
+
+  }
+
+  .brand__link-inner {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+
+    @include md-up {
+      padding: 0;
+      display: block;
+      border-radius: 18px;
+      padding: 16px 18px 10px;
+    }
+
+  }
+
+  .brand__logo {
+    height: 35px;
+
+    @include md-up {
+      height: 77px;
+    }
+
+    img {
+      max-height: 100%;
+      margin: 0 auto;
+      transition: opacity 0.3s ease;
+      opacity: 0.5;
+    }
+  }
+
+  // Subbrand list
+  .subbrand__list {
+
+    display: none;
+
+    h3 {
+      font-weight: 400;
+      @include font-size( 20 );
+
+      @include md-up {
+        @include font-size( 14 );
+      }
+    }
+
+    @include md-up {
+      position: absolute;
+      top: 95%;
+      border-radius: 18px;
+      left: 10%;
+      width: 80%;
+      z-index: 10;
+      box-shadow: 0px 10px 12px -5px rgba(0,0,0,0.35);
+      max-height: 23em;
+      overflow-y: scroll;
+      background-color: $White;
+      padding: 0;
+    }
+
+    a {
+      border-bottom: 1px solid $White;
+      padding: 12px 62px;
+      display: block;
+      text-decoration: none;
+      background-color: $Concrete;
+      @include md-up {
+        background-color: $White;
+        padding: 12px 24px;
+      }
+
+
+      &:hover {
+        background-color: $Concrete;
+      }
+    }
+
+  }
+
+  // Hover states and open subbrands...
+  .brand__item.open,
+  .brand__item:hover {
+
+    .brand__link-inner  {
+      background-color: $Concrete;
+    }
+
+    .brand__logo img {
+      opacity: 1;
+    }
+
+    h2 {
+      color: $Shark;
+    }
+
+  }
+
+  .brand__item.open.has-subbrand,
+  .brand__item.has-subbrand:hover {
+
+    @include md-up {
+
+      h2 {
+
+        span {
+          margin-left: 12px;
+        }
+
+        &:after,
+        &:before {
+          display: block;
+          content: '';
+          height: 2px;
+          width: 12px;
+          position: absolute;
+          right: 12px;
+          top: 50%;
+          background-color: $Shark;
+          transform: rotate(140deg);
+        }
+
+        &:before {
+          transform: rotate(-140deg);
+          right: 21px;
+        }
+
+      }
+
+    }
+
+  }
+
+  // Open menu states SPECIFIC...
+
+  .brand__item.open {
+
+    .brand__link {
+      border-bottom: 1px solid $White;
+    }
+
+    .subbrand__list {
+      display: block;
+    }
+
+    h2 {
+      font-weight: 700;
+    }
+
+    &.has-subbrand {
+
+      h2:before,
+      h2:after {
+        transform: rotate(40deg);
+      }
+
+      h2:before {
+        transform: rotate(-40deg);
+      }
+
+    }
+
+    > span  {
+      display: none;
+      @include md-up {
+        display: block;
+        height: 38px;
+      }
+    }
+
+  }
+
+  // Overlay hack used to stop link
+  .brand__item > span {
+    position: absolute;
+    content: '';
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    display: block;
+    cursor: pointer;
+
+    @include md-up {
+      top: auto;
+      height: 100%;
+    }
+
+  }
+
+}

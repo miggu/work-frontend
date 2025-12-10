@@ -1,0 +1,165 @@
+/////
+/// @name Typography
+/// @author NEIL SAYERS & Miguel Gomez
+////
+
+body {
+  font-family: $font-assistant;
+  color: $Jumbo;
+}
+
+// Headers
+h1, h2, h3, h4, h5 {
+  color: $Shark;
+  a {
+    text-decoration: none;
+  }
+}
+
+.h1, .h2, .h3, .h4 {
+  color: $Shark;
+  font-weight: $bold;
+}
+
+
+h1, .h1 {
+  @include font-size(22,24)
+  @include md-up {
+    @include font-size(42,46)
+  }
+}
+
+h2, .h2 {
+  @include font-size(24,30)
+  @include md-up {
+    @include font-size(24,30)
+  }
+}
+
+h3, .h3 {
+  @include font-size(18,22)
+  @include md-up {
+    @include font-size(20,23)
+  }
+}
+
+h4, .h4 {
+  @include font-size(16,22)
+  @include md-up {
+    @include font-size(18,23)
+  }
+}
+
+p {
+  @include font-size(16,26)
+}
+
+.date {
+  @include font-size(14,18)
+}
+
+.page-title h1 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  @include font-size(20,26)
+  @include md-up {
+    margin-top: 10px;
+    @include font-size(24,30)
+  }
+}
+
+.page-title-large h1 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  @include font-size(32,36)
+  @include md-up {
+    margin-top: 10px;
+    @include font-size(36,46)
+  }
+}
+
+.page-description {
+  @include font-size(14,18);
+  padding: 12px 0;
+  @include md-up {
+    margin-top: 10px;
+    @include font-size(18,20)
+  }
+}
+
+@include md-down {
+  .less-padding-top .page-title h1 {
+    margin-top: 15px;
+  }
+}
+
+// should be used as extended, never use class directly
+// Well, I just used it, so there.
+.alt-type {
+  @include font-size(20,23)
+  text-transform: uppercase;
+  font-family: $font-barlow-condensed;
+  color: $Bombay;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.alt-type-large {
+  @include font-size(36,42)
+  color: $Shark;
+  margin-top: 28px;
+}
+
+// text variants
+.text--light-gray {
+  color: $Manatee;
+}
+
+.text--green {
+  color: $Fern;
+}
+
+.text--red {
+  color: $Terracotta;
+}
+
+.text--heavy {
+  font-weight: $bold;
+}
+
+.text--italics {
+  font-style: italic;
+}
+
+.text--small {
+  @include font-size(15,18)
+}
+
+.strike-through {
+  text-decoration: line-through;
+}
+
+
+ul, ol {
+
+}
+
+li {
+
+}
+
+a {
+  color: $Shark;
+  text-decoration: underline;
+
+  &:hover,
+  &focus,
+  &:active {
+    text-decoration: none;
+  }
+
+  // Alternatives...
+  footer & {
+    color: $Bombay;
+  }
+}

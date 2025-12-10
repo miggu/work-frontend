@@ -1,0 +1,17 @@
+.liked {
+    .ais-MultiIndex__root {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    .card {
+        display: block;
+        width: 50%;
+        @include md-up {
+            width: 33.3%;
+        }
+        @include lg-up {
+            width: 25%;
+        }
+    }
+}

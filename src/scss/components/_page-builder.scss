@@ -1,0 +1,457 @@
+/////
+/// @name Page Builder
+/// @author Miguel Gomez
+////
+
+.page-builder {
+  padding: 0 12px;
+
+  //  #######################
+  //  M O B I L E   W R A P P E R   A N D   R E A D - M O R E
+  //  #######################
+
+  .page-builder-content {
+    max-height: 4.6em;
+    overflow: hidden;
+    transition: max-height 0.4s;
+
+    @include lg-up {
+      max-height: none;
+    }
+
+    > *:first-child {
+      margin-top: 0;
+    }
+
+  }
+
+  &.open .page-builder-content {
+    overflow: visible;
+  }
+
+  .read-more {
+    position: relative;
+    padding-top: 5px;
+
+    span.lin-gradient {
+      display: block;
+      position: absolute;
+      top: -30px;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      content: '';
+      background-color: $White;
+      -webkit-mask-image: -webkit-gradient(linear, left top, left bottom,
+      from(rgba(0,0,0,0)), to(rgba(0,0,0,1)));
+    }
+
+    span.read-more-text {
+      @include font-size(13);
+      position: relative;
+      padding-right: 15px;
+
+      &:before,
+      &:after {
+        content: '';
+        display: block;
+        height: 1px;
+        width: 5px;
+        position: absolute;
+        background-color: $Manatee;
+        top: 50%;
+        right: 3px;
+        margin-left: -15px;
+        margin-top: -1px;
+        transform: rotate(45deg);
+      }
+      &:after {
+        transform: rotate(315deg);
+        right: 0;
+      }
+
+    }
+
+  }
+
+  &.open {
+
+    .page-builder-content {
+      max-height: none;
+    }
+
+    .read-more span.read-more-text:before {
+      right: 0;
+    }
+    .read-more span.read-more-text:after {
+      right: 3px;
+    }
+
+    span.lin-gradient {
+      display: none;
+    }
+
+  }
+
+
+  //  #######################
+  //  T E X T   C O N T E N T
+  //  #######################
+
+  // PARAGRAPH
+
+  &__paragraph {
+    margin: 32px 0;
+  }
+
+  &__paragraph-dropcap {
+    @include font-size(54, 44);
+    display: block;
+    float: left;
+    padding-right: 4px;
+  }
+
+  // HEADER
+
+  &__header {
+    margin: 0;
+  }
+
+  // QUOTE
+
+  &__quote {
+    display: block;
+    @include font-size(30, 32);
+    @extend .alt-type;
+    margin: 20px auto;
+    color: $Abbey;
+    font-weight: 400;
+    width: 80%;
+    text-align: center;
+
+    @include lg-up {
+      @include font-size(36, 38);
+    }
+  }
+
+  // STANDOUT
+
+  &__standout {
+    padding: 34px 0 5px 0;
+    margin: 36px 0;
+
+    // http://stripesgenerator.com/
+    background-image: linear-gradient(
+      45deg,
+      #dedede 7.14%,
+      #ffffff 7.14%,
+      #ffffff 50%,
+      #dedede 50%,
+      #dedede 57.14%,
+      #ffffff 57.14%,
+      #ffffff 100%
+    );
+    background-size: 9.9px 9.9px;
+
+    &-title {
+      @extend .alt-type;
+      @include font-size(24, 26);
+      -webkit-text-fill-color: white; /* Will override color (regardless of order) */
+      -webkit-text-stroke-width: 1px;
+      -webkit-text-stroke-color: $Shark;
+      text-align: center;
+      letter-spacing: 2px;
+      font-weight: 700;
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    &-copy {
+      text-align: center;
+      color: $Abbey;
+      padding: 8px 36px;
+    }
+
+    &-btn {
+      text-align: center;
+      margin: 20px auto;
+      display: block;
+      width: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 7px 12px;
+    }
+  }
+
+  // POPULAR STYLES BLOCK
+  &__popstyles {
+    margin-top: 50px;
+    margin-right: -12px;
+    margin-left: -12px;
+
+    @include lg-up {
+      margin-top: 0;
+      margin-right: 0;
+      margin-left: 0;
+    }
+
+  }
+
+  // LIST
+
+  &__list {
+    margin: 36px 0;
+    @include font-size(16, 26);
+
+    li {
+      padding-left: 35px;
+      position: relative;
+      margin-bottom: 5px;
+
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+
+      &:before {
+        position: absolute;
+        content: "";
+        display: block;
+        height: 8px;
+        width: 8px;
+        background-color: $Bombay;
+        top: 9px;
+        left: 10px;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  ol {
+    padding-left: 35px;
+
+    li {
+      padding-left: 0;
+
+      &:before {
+        display: none;
+      }
+
+    }
+
+  }
+
+  &__list--unordered {
+    list-style-type: disc;
+  }
+
+  // LISTICLE
+
+  &__listicle {
+    position: relative;
+    margin-top: 24px;
+
+    & + p.page-builder__paragraph {
+      margin-top: 12px;
+    }
+  }
+
+  &__listicle-image {
+    width: 100%;
+
+    @include lg-up {
+    }
+  }
+
+  &__listicle-content {
+    position: relative;
+    max-width: 680px;
+    margin: 24px auto 12px;
+    padding: 0 12px;
+    background-color: $White;
+    @include lg-up {
+      padding: 0 24px;
+      padding-top: 1px;
+      margin-top: -30px;
+    }
+  }
+
+  &__listicle-number {
+    text-shadow: 0px -2px 3px rgba(145, 145, 145, 0.45);
+    position: absolute;
+    top: -64px;
+    left: -5px;
+    display: block;
+    @include font-size(110, 1);
+    font-weight: 700;
+    color: $White;
+    @include lg-up {
+      top: -40px;
+      left: 20px;
+    }
+
+    &--shadow {
+      text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  &__listicle-header {
+    color: $Abbey;
+    margin: 6px;
+    @include font-size(18, 20);
+    @include lg-up {
+      margin: 24px 0;
+    }
+  }
+
+  &__listicle-card {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.15);
+    margin: 18px 0;
+    border-radius: 6px;
+    background-color: $White;
+
+    @include lg-up {
+      margin: 18px auto;
+      max-width: 480px;
+      padding: 12px 40px;
+    }
+
+    .cta-card__affiliate-info {
+      text-align: center;
+    }
+
+    .cta-card__affiliate-size-group {
+      display: none;
+    }
+
+    img {
+      height: 65px;
+      width: 100px;
+    }
+  }
+
+  //  #########################
+  //  M E D I A  C O N T E N T
+  //  #########################
+
+  &__imagefullbleed {
+    margin-left: -24px;
+    margin-right: -24px;
+    margin-top: 15px;
+    img {
+      width: 100%;
+    }
+    figcaption {
+      padding: 10px 0;
+      font-weight: 700;
+    }
+
+    @include lg-up {
+      margin-left: 12px;
+      margin-right: 12px;
+      margin-bottom: 36px;
+      margin-top: 36px;
+    }
+  }
+
+  &__imagestandard {
+    margin-top: 36px;
+    margin-bottom: 36px;
+
+    figcaption {
+      padding: 10px 0;
+      font-weight: 700;
+    }
+  }
+
+  &__gallery {
+
+    .slick-slide > div {
+      padding: 6px;
+
+      @include lg-up {
+        padding: 0;
+      }
+    }
+
+    .slick-slide img {
+      border-radius: 6px;
+      @include lg-up {
+        border-radius: 0;
+      }
+    }
+
+    .carousel__thumbs-nav {
+
+      @include lg-up {
+        margin-left: -12px;
+        margin-right: -12px;
+      }
+
+    }
+
+  }
+
+
+  .instagram-post-embed {
+    margin-top: 36px;
+    margin-bottom: 36px;
+    iframe {
+      margin: 12px auto!important;
+    }
+  }
+
+  //  #########################
+  //  V I D E O   C O N T E N T
+  //  #########################
+
+  // Credits to CSS-Tricks
+  // https://css-tricks.com/NetMag/FluidWidthVideo/Article-FluidWidthVideo.php
+
+  &__youtube,
+  &__vimeo,
+  &__facebookvideo {
+    margin: 36px 0;
+    position: relative;
+
+    &::before {
+      content: "";
+      display: block;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 1px;
+      width: 1px;
+    }
+
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      @include md-up {
+        max-width: 1200px;
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  &__latest-drops {
+    margin: 36px 0; 
+  }
+}
+
+//  #########################
+//  S P E C I A L  C A S E S
+//  #########################
+
+// Added due to specificity
+.site-container--post .page-builder .page-builder__gallery {
+  margin-left: -12px;
+  margin-right: -12px;
+
+  @include lg-up {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

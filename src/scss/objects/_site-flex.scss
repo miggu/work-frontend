@@ -1,0 +1,152 @@
+/////
+/// @group Site Flex
+/// @author Miguel Gomez
+////
+
+
+.flex {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	margin-left: -12px;
+	margin-right: -12px;
+
+	&--center {
+		justify-content: center;
+	}
+
+	&--space-between {
+		justify-content: space-between;
+	}
+
+	&--align-items-stretch {
+		align-items: stretch;
+	}
+
+	&--align-middle {
+		align-items: center;
+	}
+
+	&--wrap {
+		flex-wrap: wrap;
+	}
+
+	&--no-wrap {
+		flex-wrap: nowrap; 
+	}
+
+	&--equally {
+		flex-basis: 0;
+    flex: 1 1 0px;
+	}
+
+	&--start {
+		align-items: flex-start;
+	}
+
+	&--columns {
+		flex-direction: column;
+	}
+
+	&--rows {
+		flex-direction: row;
+		flex-wrap: initial;
+	}
+
+}
+
+@include lg-up {
+	.desktop-flex {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 0 -12px;
+	}
+}
+
+// Flex columns
+// Cut-price bootstrap grid...
+
+	.sm-2 {
+		width: 16.66666%;
+	}
+	.sm-3 {
+		width: 25%;
+	}
+	.sm-4 {
+		width: 33.33333%;
+	}
+	.sm-6 {
+		width: 50%;
+	}
+	.sm-8 {
+		width: 66.66666%;
+	}
+	.sm-10 {
+		width: 83.33333%;
+	}
+	.sm-12 {
+		width: 100%;
+	}
+
+@include md-up {
+	.md-2 {
+		width: 16.66666%;
+	}
+	.md-3 {
+		width: 25%;
+	}
+	.md-4 {
+		width: 33.33333%;
+	}
+	.md-6 {
+		width: 50%;
+	}
+	.md-8 {
+		width: 66.66666%;
+	}
+	.md-10 {
+		width: 83.33333%;
+	}
+	.md-12 {
+		width: 100%;
+	}
+}
+
+@include lg-up {
+	.lg-2 {
+		width: 16.66666%;
+	}
+	.lg-3 {
+		width: 25%;
+	}
+	.lg-4 {
+		width: 33.33333%;
+	}
+	.lg-5 {
+		width: 41.666667%;
+	}
+	.lg-6 {
+		width: 50%;
+	}
+	.lg-7 {
+		width: 58.333333%;
+	}
+	.lg-8 {
+		width: 66.66666%;
+	}
+	.lg-9 {
+		width: 75%;
+	}
+	.lg-10 {
+		width: 83.33333%;
+	}
+	.lg-12 {
+		width: 100%;
+	}
+
+	// Special case for the brands page.
+	// Not strictly in the 12 grid above
+	.cols-5 {
+		width: 20%;
+	}
+}

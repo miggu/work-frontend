@@ -1,0 +1,32 @@
+/////
+/// @name
+/// @author Miguel Gomez
+////
+
+.size-availability {
+  height: 60px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+  &__list {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  &__intro-text {
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__size {
+    flex-shrink: 0;
+  }
+
+  &__indicator {
+    display: flex;
+  }
+
+  &__indicator__message {
+    margin-left: 24px;
+  }
+}

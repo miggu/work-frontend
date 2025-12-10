@@ -1,0 +1,32 @@
+/////
+/// @name
+/// @author Miguel Gomez
+////
+
+.home__banner .site-container,
+.triple-banner.site-container {
+  padding: 0;
+
+  @include lg-up {
+    padding: 0 12px 30px;
+  }
+}
+
+.home-banner {
+  background-color: $Concrete;
+
+  @include lg-up {
+    background-color: $White;
+  }
+
+  &__selector {
+    padding: 20px 24px;
+    @include lg-up {
+      text-align: center;
+    }
+
+    button:first-of-type {
+      margin-right: 30px;
+    }
+  }
+}

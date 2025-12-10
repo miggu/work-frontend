@@ -1,0 +1,184 @@
+////
+/// @group HTML Elements
+/// @author Rob Watson &  Neil Sayers
+/// You shouldn't add anything to the elements below, this document just provides some additional overrides which work with the framework
+////
+
+/// @name Defaults
+html {
+	font-size: 62.5%;
+}
+
+body {
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+}
+
+// div {}
+
+// span {}
+
+// iframe {}
+
+// bdo {}
+
+/// @name HTML 5 Elements
+header {
+	display: block;
+}
+
+nav {
+	display: block;
+}
+
+section {
+	display: block;
+}
+
+article {
+	display: block;
+}
+
+aside {
+	display: block;
+}
+
+main {
+	display: block;
+}
+
+footer {
+	display: block;
+}
+
+video {
+	display: block;
+}
+
+/// @name Headers
+h1 { margin: 0; }
+
+h2 { margin: 0; }
+
+h3 { margin: 0; }
+
+h4 { margin: 0; }
+
+h5 { margin: 0; }
+
+h6 { margin: 0; }
+
+img {
+	max-width: 100%;
+	display: block;
+	height: auto;
+}
+
+/// @name Lists
+ul {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+}
+
+ol {
+	padding: 0;
+	margin: 0;
+}
+
+li { margin: 0; }
+
+// dl {}
+
+// dt {}
+
+// dd {}
+
+/// @name Text Formatting
+// a {}
+
+p { margin: 0; }
+
+// strong {}
+
+// b {}
+
+// em {}
+
+// i {}
+
+// small {}
+
+address {
+	font-style: normal;
+}
+
+// br {}
+
+// hr {}
+
+// sub {}
+
+// sup {}
+
+// mark {}
+
+// del {}
+
+// ins {}
+
+// abbr {}
+
+// code {}
+
+// pre {}
+
+/// @name Quotes
+// blockquote {}
+
+// cite {}
+
+/// @name Images
+// img { }
+
+// figure {}
+
+// figcaption {}
+
+// map {}
+
+/// @name Data tables
+// table {}
+
+// thead {}
+
+// tfoot {}
+
+// th {}
+
+// tbody {}
+
+// tr {}
+
+// td {}
+
+/// @name Forms
+// form {}
+
+// fieldset {}
+
+// legend {}
+
+// label {}
+
+// input {}
+
+// textarea {}
+
+// select {}
+
+// datalist {}
+
+// output {}
+
+// button {}

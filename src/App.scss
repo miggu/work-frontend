@@ -1,0 +1,25 @@
+//
+//
+// The SASS setup on this site uses the .scss variant of Sass.
+//
+// Gulp uses the file and compiles all of the scss into one css file for the entire site.
+//
+// Please be aware that it uses the inverted triangle approach, OOCSS and BEM
+//
+// If you are not familiar with any of these methodologies then you must read the following documentation.
+//
+// Inverted Triangle:
+// https://www.slideshare.net/JulieKuehl/css-sanity-with-sass-the-inverted-triangle-approach
+//
+// OOCSS:
+// https://www.slideshare.net/stubbornella/object-oriented-css
+//
+// BEM:
+// http://getbem.com/introduction/
+//
+//
+// SASSDOC:
+// Please make sure you document your Sass to make it understandable going forward
+// http://sassdoc.com/
+//
+@import 'scss/style';

@@ -1,0 +1,58 @@
+////
+/// @group Single pages
+///
+///
+////
+
+
+///
+/// @name News Article
+/// Aloglia returns the HTML directly from WordPress so we need to use some old school nested css to correct some things rather than OOCSS
+///
+
+.entry-title {
+	@include font-size(16, 22);
+	margin: 20px;
+}
+.byline {
+	@include font-size(8, 14);
+	margin: 10px 20px;
+}
+
+.full-bleed-image {
+	position: relative;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+	}
+
+	.post__media {
+		position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+		@include xl-up {
+			left: 24px;
+	    right: 24px;
+		}
+	}
+
+	&::before {
+		height: 1px;
+		padding-bottom: 56.25%;
+		width: 10px;
+		content: '';
+		display: block;
+	}
+
+	&.post-full-bleed {
+	@include lg-up {
+        overflow: visible;
+			}
+		}
+}
+
+.page-builder__vimeo.vimeo-in-feature {
+	margin: 0
+}

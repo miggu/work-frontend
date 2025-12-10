@@ -1,0 +1,144 @@
+/////
+/// @name Forms
+/// @author Rob Watson
+///
+////
+
+// General Styles for User Forms
+.form-main {
+  @include font-size(18, 23);
+
+  .form-group {
+    padding: 10px 0;
+    position: relative;
+    margin-bottom: 5px;
+
+    label[for="submit"] {
+      position: absolute;
+      left: 47%;
+      top: 34%;
+    }
+  }
+
+  label {
+    font-weight: 600;
+    display: block;
+    color: $Jumbo;
+
+    @include font-size(14, 18);
+
+    a {
+      color: $Jumbo;
+    }
+
+    span {
+      display: block;
+    }
+  }
+
+  textarea {
+    width: 100%;
+    padding: 12px 0;
+    background-color: transparent;
+  }
+
+  input,
+  textarea {
+    border: none;
+    border-bottom: 1px solid $Alto;
+
+    &[type="text"],
+    &[type="password"],
+    &[type="email"] {
+      width: 100%;
+      padding: 12px 0;
+      background-color: transparent;
+    }
+
+    &::placeholder {
+      color: $Bombay;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &[type="checkbox"]:checked {
+      color: #e65100;
+      font-weight: 500;
+    }
+
+    // CSS checkbox stuff
+    &[type="checkbox"] {
+      position: absolute; // take it out of document flow
+      opacity: 0; // hide it
+
+      & + label {
+        position: relative;
+        cursor: pointer;
+        padding: 0;
+        padding-left: 30px;
+        position: relative;
+      }
+
+      // Box.
+      & + label:before {
+        content: "";
+        margin-right: 10px;
+        display: inline-block;
+        vertical-align: text-top;
+        width: 20px;
+        height: 20px;
+        background: $Abbey;
+        border-radius: 3px;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+
+      // Disabled state label.
+      &:disabled + label {
+        color: $Bombay;
+        cursor: auto;
+      }
+
+      // Disabled box.
+      &:disabled + label:before {
+        box-shadow: none;
+        background: $Bombay;
+      }
+
+      // Checkmark. Could be replaced with an image
+      &:checked + label:after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 9px;
+        background: white;
+        width: 2px;
+        height: 2px;
+        box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white,
+          4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
+        transform: rotate(45deg);
+      }
+    }
+
+    &.form-error {
+      border-bottom: 1px solid $Terracotta;
+    }
+
+    &[type="submit"] {
+      margin: 16px auto;
+    }
+  }
+
+  &-links {
+    text-decoration: underline;
+    cursor: pointer;
+    @include font-size(13, 18);
+  }
+}
+
+.user__form-facebook-logo {
+  margin-right: 10px;
+}

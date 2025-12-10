@@ -1,0 +1,186 @@
+/////
+/// @name Buttons
+/// @author Neil Sayers, Miguel Gomez
+///
+////
+
+.btn {
+  @include font-size(13, 17);
+  color: $Ivory;
+  text-decoration: none;
+  border-radius: 15px;
+  padding: 6px 12px;
+  margin: $spacing-xs;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    transition: all 0.3s ease;
+  }
+
+  @include lg-up {
+    padding: 7px 12px;
+  }
+
+  // SIZE MODIFIERS
+  &--medium {
+    @include font-size(14, 18);
+    padding: 10px 17px;
+    border-radius: 17px;
+    font-weight: 700;
+  }
+
+  // COLOUR OR TRANSPARENCY MODIFIERS
+
+  &--footer-overlay {
+    @include rgba($DimGrey, 0.4);
+    border: 1px solid $Abbey;
+  }
+
+  &--tag {
+    color: $Abbey;
+    background-color: $White;
+  }
+
+  &--sizes {
+    background-color: $Concrete;
+    color: $Abbey;
+    padding: 8px 12px;
+
+    &.selected {
+      color: $White;
+      background-color: $Abbey;
+    }
+  }
+
+  &--white {
+    background-color: $White;
+    color: $Abbey;
+  }
+
+  &--true {
+    background-color: $Alto;
+  }
+
+  &--available {
+    background: $Fern;
+  }
+
+  &--no-data {
+    background-color: $Orange;
+  }
+
+  &--unavailable {
+    background-color: $Terracotta;
+  }
+
+  &--submit {
+    background-color: $Abbey;
+    color: $Concrete;
+  }
+
+  &--cta {
+    display: block;
+    margin: 40px auto;
+  }
+ &--centered {
+    display: block;
+    margin: 0 auto;
+  }
+
+  &--facebook {
+    display:flex;
+    background-color: $Indigo;
+    border: none;
+  }
+
+
+
+  // OUTLINE AND WITH LOGO
+
+  &--outlined {
+    background-color: transparent;
+    padding: 4px 12px;
+    color: $Abbey;
+    border: 1px solid $Abbey;
+    transition: color 2s;
+    :hover {
+      color: $White;
+    }
+  }
+
+  &--white {
+    background: $White;
+    color: $Abbey;
+    :hover {
+      color: $Abbey;
+    }
+  }
+
+  &--outlined-white {
+    border-color: $White;
+    color: $White;
+  }
+
+  &--grey {
+    border: 1px solid $Jumbo !important;
+    color: $Jumbo;
+  }
+  &--red {
+    border: 1px solid $Crimson !important;
+    color: $Crimson;
+  }
+
+  &--icon {
+    background-color: transparent;
+    border: 0;
+    background-size: 50%;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    width: 36px;
+    height: 36px;
+  }
+
+  &--view-more {
+    margin: 40px 0;
+    display: none;
+  }
+
+  &--login {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2716px%27%20height%3D%2717px%27%20viewBox%3D%270%200%2016%2017%27%20version%3D%271.1%27%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20xmlns%3Axlink%3D%27http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%27%3E%0A%3Cg%20id%3D%27Home%27%20stroke%3D%27none%27%20stroke-width%3D%271%27%20fill%3D%27none%27%20fill-rule%3D%27evenodd%27%3E%0A%3Cg%20transform%3D%27translate(-283.000000%2C%20-30.000000)%27%20id%3D%27HEADER%27%20stroke%3D%27%234D4D4F%27%3E%0A%3Cg%3E%0A%3Cg%20id%3D%27Icon%2FNav%2FProfile%2FActive%27%20transform%3D%27translate(279.000000%2C%2026.000000)%27%3E%0A%3Cg%20id%3D%27profile%27%3E%0A%3Ccircle%20id%3D%27Oval%27%20stroke-width%3D%272%27%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%273%27%3E%3C%2Fcircle%3E%0A%3Cpath%20d%3D%27M11%2C14%20L13%2C14%20C16.3137085%2C14%2019%2C16.6862915%2019%2C20%20L5%2C20%20L5%2C20%20C5%2C16.6862915%207.6862915%2C14%2011%2C14%20Z%27%20id%3D%27Rectangle-3%27%20stroke-width%3D%272%27%3E%3C%2Fpath%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  }
+
+  &--toggle-search {
+    position: absolute;
+    right: 66px;
+    top: 8px;
+
+    @include lg-up {
+      top: 26px;
+    }
+
+  }
+
+  &--toggle-menu {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2716px%27%20height%3D%2714px%27%20viewBox%3D%270%200%2016%2014%27%20version%3D%271.1%27%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20xmlns%3Axlink%3D%27http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%27%3E%0A%3Cg%20id%3D%27Home%27%20stroke%3D%27none%27%20stroke-width%3D%271%27%20fill%3D%27none%27%20fill-rule%3D%27evenodd%27%20stroke-linecap%3D%27round%27%3E%0A%3Cg%20transform%3D%27translate(-331.000000%2C%20-31.000000)%27%20id%3D%27HEADER%27%20stroke%3D%27%234D4D4F%27%3E%0A%3Cg%3E%0A%3Cg%20id%3D%27Icon%2FNav%2FMenu%27%20transform%3D%27translate(327.000000%2C%2026.000000)%27%3E%0A%3Cg%20id%3D%27profile%27%3E%0A%3Cpath%20d%3D%27M5%2C6%20L19.0356688%2C6%27%20id%3D%27Path-2%27%20stroke-width%3D%272%27%3E%3C%2Fpath%3E%0A%3Cpath%20d%3D%27M5%2C12%20L19.0356688%2C12%27%20id%3D%27Path-2-Copy%27%20stroke-width%3D%272%27%3E%3C%2Fpath%3E%0A%3Cpath%20d%3D%27M5%2C18%20L19.0356688%2C18%27%20id%3D%27Path-2-Copy-2%27%20stroke-width%3D%272%27%3E%3C%2Fpath%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  }
+
+  &--no-style {
+    @include font-size(16, 21);
+
+    border: 0;
+    background-color: transparent;
+    padding: 0;
+    color: $Bombay;
+    font-weight: $semi-bold;
+
+    @include lg-up {
+      @include font-size(18, 23);
+    }
+
+    &.btn--active {
+      color: $Abbey;
+    }
+  }
+}

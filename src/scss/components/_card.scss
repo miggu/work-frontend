@@ -1,0 +1,243 @@
+/////
+/// @name Card
+/// @author Miguel Gomez
+////
+
+// Not to be confused with cards!! which is a totally different component. Please see API for more info
+.cta-card {
+  //background-color: #ffffff;
+
+  padding: 12px;
+  align-items: center;
+  //flex-wrap: wrap;
+
+  &__content {
+    display: flex;
+    align-items: center;
+    padding: 0 0px;
+  }
+
+  &.info-panel__card {
+
+    .cta-card__affiliate-logo {
+      flex: 0 0 90px;
+      display: flex;
+      align-items: center;
+
+      @include lg-up {
+        flex: 0 0 100px;
+      }
+    }
+
+    .cta-card__content {
+      padding: 0;
+    }
+
+    .cta-card__voucher-copied {
+      display: inline-block;
+      margin: 10px 0 0 0;
+      background: $Fern;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 10px;
+      -webkit-animation: fadeinout 4s linear forwards;
+      animation: fadeinout 4s linear forwards;
+    }
+  }
+
+  &__affiliate {
+    &-image {
+      width: 80%;
+      margin: 0 auto;
+    }
+    &-title {
+      font-weight: $semi-bold;
+      @include font-size(17, 21);
+    }
+
+    &-shipping {
+      color: $Manatee;
+      display: block;
+      @include font-size(14, 21);
+      margin-top: 2px;
+    }
+
+    &-date {
+      display: block;
+      @include font-size(12, 14);
+      margin-top: 2px;
+    }
+
+    &-raffle-location {
+      margin-bottom: 5px;
+      padding: 1px 10px;
+      @include font-size(14, 18);
+      border-radius: 999px;
+      display: inline-block;
+      color: $Manatee;
+      background-color: $Concrete;
+      min-width: 45px;
+      text-align: center;
+    }
+
+    &-info {
+      @include font-size(16, 21);
+      flex: 1 1 auto;
+      padding: 0 20px;
+
+      @include lg-up {
+        padding: 0 12px;
+      }
+    }
+
+    &-size-group {
+      padding: 6px 0 0 0;
+      li {
+        display: inline-block;
+        flex-basis: 100%;
+        padding: 0 10px;
+        position: relative;
+        @include font-size(15, 21);
+        &:after {
+          position: absolute;
+          bottom: 8px;
+          border-radius: 50%;
+          width: 2px;
+          height: 2px;
+          background-color: $Manatee;
+          content: "";
+          display: block;
+          left: 4px;
+        }
+        &:after {
+          left: auto;
+          right: -1px;
+        }
+        &:last-child:after {
+          display: none;
+        }
+
+        &:first-child {
+          @include lg-up {
+            //padding: 0 10px 0 20px;
+          }
+        }
+
+        &.aff-selected {
+          font-weight: 700;
+          color: $Shark;
+
+          &:before,
+          &:after {
+            position: absolute;
+            bottom: 8px;
+            border-radius: 50%;
+            width: 3px;
+            height: 3px;
+            background-color: $Manatee;
+            content: "";
+            display: block;
+            left: 5px;
+          }
+          &:after {
+            left: auto;
+            right: 4px;
+          }
+        }
+
+        &.aff-no-stock {
+          color: $Bombay;
+        }
+      }
+    }
+
+    // &-info span {
+    //   display: block;
+    //   @include font-size(16,21);
+    // }
+    &-buy {
+      @include font-size(16, 21);
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      display: flex;
+      justify-content: center;
+      max-width: 200px;
+
+      span {
+        margin: 0 5px;
+
+        &.pay-price {
+          font-weight: 700;
+          color: $Shark;
+        }
+      }
+    }
+  }
+
+  &__btn {
+  }
+
+  &__stockist-info {
+    margin-left: 20px;
+  }
+}
+
+// Specific to infopanel - over-rides
+.info-panel__card .cta-card__affiliate-info {
+
+  @include lg-up {
+    padding: 0 6px;
+  }
+}
+
+// Specific to authorcard - over-rides
+.authorcard {
+  @include font-size(14, 24);
+  padding: 18px 12px 6px;
+  display: flex;
+  align-items: center;
+
+  @include lg-up {
+    padding: 18px 24px 6px;
+  }
+
+  &__image {
+    width: 50px;
+    border-radius: 50%;
+    @include lg-up {
+      width: 60px;
+    }
+  }
+
+  &__info {
+    margin-left: 24px;
+  }
+
+  &__title {
+  }
+
+  &__social {
+    @include font-size(14, 24);
+    display: flex;
+    align-items: center;
+    svg {
+      width: 15px;
+      height: 15px;
+      margin-right: 6px;
+    }
+  }
+}
+
+
+
+@-webkit-keyframes fadeinout {
+  0%,100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeinout {
+  0%,100% { opacity: 0; }
+  50% { opacity: 1; }
+}

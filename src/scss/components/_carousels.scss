@@ -1,0 +1,711 @@
+////
+/// @name Slider (large)
+/// @author Neil Sayers & Miguel Gomez
+///
+////
+.carousel-with-thumbs {
+  &__holder {
+    // border: 1px solid red;
+    margin-top: 10px;
+  }
+}
+
+.carousel {
+  // Carousel on product page
+  &--product {
+    margin-left: -12px;
+    margin-right: -12px;
+    padding: 0 12px;
+
+    @include md-up {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    // Force em 16:9 on product page galleries
+    .carousel__wrapper {
+      position: relative;
+      background-color: $White;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 1px;
+        padding-bottom: 56.25%;
+      }
+
+      img {
+        object-fit: cover;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  // Carousel with small images - 6 wide on desktop
+  &--small-slides {
+
+    @include md-up {
+      margin-left: -6px;
+      margin-right: -6px;
+    }
+
+    .slick-slide > div {
+      padding: 0 12px;
+      @include md-up {
+        padding: 6px;
+      }
+    }
+
+    .small-slide-heading {
+      margin-top: 12px;
+      margin-bottom: 12px;
+      @include font-size(14, 20);
+    }
+
+    .slick-dots {
+      padding: 0 12px;
+
+      @include md-up {
+        padding: 0 3px;
+      }
+
+    }
+
+    .slick-arrow {
+      height: 40px;
+      width: 40px;
+      top: -38px;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+      background-color: $White;
+
+      @include md-up {
+        height: 45px;
+        width: 45px;
+        top: 50%;
+        opacity: 0.2;
+        background-color: $Black;
+
+        &.slick-disabled {
+          opacity: 0.05;
+        }
+      }
+
+    }
+
+    .slick-prev {
+      right: 40px;
+      left: auto;
+
+      @include md-up {
+        right: auto;
+        left: -60px;
+      }
+
+    }
+
+    .slick-next {
+
+      @include md-up {
+        right: -60px;
+      }
+
+    }
+
+  }
+
+
+
+  // Carousel for the hero banner (the triple-layout)
+  &--hero,
+  &--mobile_hero {
+    .slick-slide > div {
+      padding: 6px;
+      @include md-up {
+        padding: 0;
+      }
+    }
+
+    .slide-img {
+      position: relative;
+      background-color: $White;
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 1px;
+        padding-bottom: 90%;
+
+        @include md-up {
+          padding-bottom: 56.25%;
+        }
+      }
+
+      img {
+        object-fit: cover;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      @include md-up {
+        padding-left: 0;
+        padding-right: 0;
+        width: auto;
+        border-radius: 6px;
+      }
+    }
+
+    .slick-slide .slide-container--brand img,
+    .slick-slide .slide-container--article img,
+    .slick-slide .slide-container--raffle img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-heading {
+      padding-left: 7px;
+      padding-right: 7px;
+      margin: 6px 0;
+
+      @include md-up {
+        margin: 12px 0;
+      }
+
+      @include md-up {
+        padding-left: 0;
+        padding-right: 0;
+        margin: 12px 0;
+        @include font-size(30, 36);
+      }
+    }
+
+    .slide-text {
+      @include font-size(14, 18) display: none;
+      padding-left: 8px;
+      padding-right: 8px;
+      justify-content: space-between;
+      color: $Abbey;
+
+      @include md-up {
+        display: flex;
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+
+    .slide-extras {
+      @include font-size(14, 18) padding-left: 8px;
+      padding-right: 8px;
+      justify-content: space-between;
+      color: $Abbey;
+      display: flex;
+
+      @include md-up {
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+  }
+
+
+  // Carousel for four blocks on desktop.
+  &--four-desktop {
+
+    .slick-slider {
+      @include md-up {
+        margin-left: -6px;
+        margin-right: -6px;
+      }
+    }
+
+    .slick-slide > div {
+      padding: 6px;
+    }
+
+    .slide-img {
+      position: relative;
+      background-color: $White;
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 1px;
+        padding-bottom: 100%;
+      }
+
+      img {
+        object-fit: cover;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      @include md-up {
+        padding-left: 0;
+        padding-right: 0;
+        width: auto;
+        border-radius: 6px;
+      }
+    }
+  }
+
+  // Brands pages have an extra row layout
+
+  &--brand {
+    .slick-track {
+      grid-row-gap: 24px;
+    }
+
+    .slide-actions {
+      display: none;
+    }
+
+    .slide-container--brand {
+      position: relative;
+
+      .slide-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background-color: #ffffff;
+        padding-right: 18px;
+      }
+    }
+  }
+
+  // Raffles look a bit different...
+  // Use this mobile hero thing...
+  // And this is a slightly clunky way to hide this depending on mobile/desktop view.
+  &--mobile_hero {
+    > .slide-container {
+      display: none;
+
+      @include md-up {
+        display: block;
+      }
+    }
+
+    @include md-up {
+      .slick-slider {
+        display: none;
+      }
+
+      .slide-container {
+        width: 100%;
+        margin: 0 auto 30px;
+        display: flex;
+
+        @include lg-up {
+          width: 66.6666%;
+        }
+
+      }
+
+      .slide-container > a,
+      .slide-container .slide-content {
+        width: 50%;
+      }
+
+      .slide-container > a {
+        padding: 0 10px 0 6px;
+      }
+
+      .slide-container .slide-content {
+        padding: 0 6px 0 10px;
+      }
+
+      .slide-container .slide-content p {
+        @include font-size(14, 20);
+      }
+
+      .slide-text {
+        color: $Manatee;
+        margin-bottom: 10px;
+      }
+
+      .slide-heading {
+        margin-top: 0;
+        @include font-size(18, 23);
+      }
+
+      .slide-img,
+      img {
+        border-radius: 4px;
+      }
+    }
+  }
+
+  // Navigation by thumbnails....
+
+  &__thumbs-nav {
+    position: relative;
+    display: none;
+
+    @include md-up {
+      padding: 24px 7px;
+      display: block;
+    }
+
+    .carousel__thumb {
+      display: none;
+      position: relative;
+      align-items: center;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 1px;
+        padding-bottom: 90%;
+
+        @include md-up {
+          padding-bottom: 64.25%;
+        }
+      }
+
+      img,
+      video {
+        object-fit: cover;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0 auto;
+      }
+      @include md-up {
+        display: flex;
+      }
+    }
+
+    .slick-slide > div {
+      padding: 0 5px;
+    }
+
+    .slick-arrow {
+      display: block;
+      position: absolute;
+      left: calc(100% + 5px);
+      width: calc(20% + 10px);
+      height: 100%;
+      border-radius: 0;
+      bottom: 0;
+      right: auto;
+      opacity: 0.2;
+      transition: opacity 0.3s ease;
+
+      &.slick-disabled {
+        opacity: 0.05;
+      }
+    }
+
+    .carousel__thumbs-nav-inner {
+      width: 80%;
+    }
+
+    .carousel__thumbs-nav-noslide {
+      width: 100%;
+      display: flex;
+
+      .carousel__thumb {
+        cursor: pointer;
+        margin: 0 5px;
+        width: 20%;
+      }
+    }
+
+    .carousel__thumb-more,
+    .carousel__thumb-less {
+      width: calc(20% - 10px);
+      position: absolute;
+      right: 12px;
+      background-color: $White;
+      top: 24px;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 1px;
+        padding-bottom: 90%;
+
+        @include md-up {
+          padding-bottom: 64.25%;
+        }
+      }
+
+      span {
+        object-fit: cover;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include font-size(15);
+      }
+    }
+  }
+}
+
+/// Slick-slider when not acting as a slider!!!!
+@include md-up {
+  .carousel {
+    &--home {
+      .slide-content {
+        padding: 10px 10px 0 0;
+      }
+    }
+
+    // Hero carousel ONLY, and ONLY homepage...
+    &--hero {
+      .slick-track {
+        display: grid;
+        grid-column-gap: 24px;
+        grid-row-gap: 18px;
+        grid-template-columns: 1fr 1fr 1fr;
+
+        @include md-up {
+          width: 100% !important;
+        }
+      }
+
+      .slick-slide {
+        width: 100% !important;
+      }
+
+      [data-index="0"] {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+
+        > div,
+        .slide-container {
+          height: 100%;
+          position: relative;
+        }
+
+        .slide-content {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          background-color: $White;
+        }
+
+        .slide-img {
+          align-items: end;
+          height: 100%;
+
+          img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            border-radius: 3px;
+          }
+        }
+
+        .slide-container--product .slide-img {
+          align-items: center;
+
+          img {
+            height: auto;
+          }
+        }
+
+        .slide-container--product.slide-container--trending .slide-img {
+          img {
+            height: 100%;
+          }
+        }
+      }
+
+      [data-index="1"],
+      [data-index="2"],
+      [data-index="3"],
+      [data-index="4"],
+      [data-index="5"] {
+        grid-column: 3;
+        grid-row: 1;
+
+        .slide-text {
+          display: none;
+        }
+
+        .slide-heading {
+          @include font-size(18, 23);
+        }
+
+        .slide-img {
+          position: relative;
+          overflow: hidden;
+
+          &::before {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 1px;
+            padding-bottom: 56.25%;
+          }
+
+          img {
+            object-fit: cover;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+          }
+        }
+      }
+
+      [data-index="2"] {
+        grid-row: 2;
+      }
+
+      [data-index="3"] {
+        grid-row: 3;
+        grid-column: 1;
+      }
+
+      [data-index="4"] {
+        grid-row: 3;
+        grid-column: 2;
+      }
+
+      [data-index="5"] {
+        grid-row: 3;
+        grid-column: 3;
+      }
+    }
+  }
+}
+
+// SLICK CLASSES ARE NOT BEM!
+.slick {
+  &-dots {
+    padding: 24px 9px 0;
+    @include md-up {
+      padding: 24px 24px 36px;
+    }
+    li {
+      position: relative;
+      display: inline-block;
+      margin: 0 10px 0 0;
+      padding: 0;
+
+      &.slick-active button:before {
+        opacity: 0.75;
+        color: #000;
+      }
+
+      button {
+        font-size: 8px;
+        line-height: 0;
+        display: block;
+        padding: 5px;
+        color: transparent;
+        border: 0;
+        outline: none;
+        background: transparent;
+        width: 7px;
+        height: 20px;
+        cursor: pointer;
+
+        &:before {
+          font-size: 40px;
+          line-height: 20px;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 20px;
+          height: 20px;
+          content: "\2022";
+          text-align: center;
+          opacity: 0.25;
+          color: #000;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+      }
+    }
+  }
+
+  &-arrow {
+    opacity: 0.2;
+    border-radius: 50%;
+    font-size: 0;
+    line-height: 0;
+    position: absolute;
+    top: 50%;
+    width: 60px;
+    height: 60px;
+    left: 5px;
+    padding: 0;
+    transform: translateY(-50%);
+    cursor: pointer;
+    border: none;
+    z-index: 30;
+    transition: opacity 0.3s ease;
+    background-color: $Black;
+
+    &.slick-disabled {
+      opacity: 0.05;
+    }
+  }
+
+  &-next {
+    left: auto;
+    right: 5px;
+  }
+}
+
+// Home carousel space-saving items
+.carousel--home .slick-dots {
+  // padding: 24px 24px 0;
+  @include md-up {
+    //   padding: 24px 24px 36px;
+  }
+}
+
+.slick-next:before,
+.slick-prev:before {
+  color: #000;
+}
+
+.slick-next,
+.slick-next:focus,
+.slick-next:hover,
+.slick-prev,
+.slick-prev:focus,
+.slick-prev:hover {
+  outline: none;
+}

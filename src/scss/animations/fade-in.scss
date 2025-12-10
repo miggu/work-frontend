@@ -1,0 +1,13 @@
+/////
+/// @name fade-in
+/// @author Miguel Gomez
+////
+
+
+.animate-fade-in {
+    opacity: 0;
+}
+.animate-fade-in.visible {
+    transition: opacity 0.3s ease-in;
+    opacity: 1;
+}

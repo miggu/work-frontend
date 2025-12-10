@@ -1,0 +1,60 @@
+////
+/// @name Raffle View
+/// @author Miguel Gomez
+///
+////
+
+.a {
+  display: block;
+}
+
+.raffle {
+
+   &__featured-caption {
+    padding:4px;
+    position: absolute;
+    right:0px;
+    @include lg-up {
+    padding: 4px 0;
+    }
+  }
+
+  
+  &__title {
+    margin: 20px 0 6px;
+
+    @include md-up {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__header,
+  &__info {
+    padding: 0 12px;
+  }
+
+  &__legacy-paragraph {
+      margin: 36px 24px;
+  }
+  &__price {
+    font-weight: 800;
+    color: $Shark;
+  }
+
+  &__body {
+    @include lg-up {
+      display: flex;
+    }
+  }
+
+  &__trunk {
+    width: 100%;
+    @include lg-up {
+      width: 66.666666%;
+
+      .product__info {
+        display: none;
+      }
+    }
+  }
+}

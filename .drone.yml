@@ -1,0 +1,24 @@
+kind: pipeline
+name: build
+type: kubernetes
+
+steps:
+  - name: build
+    image: plugins/ecr
+    settings:
+      dockerfile: Dockerfile
+      build_args:
+        - RELEASE=solesupplier-web:${DRONE_TAG##v}
+      access_key:
+        from_secret: aws_access_key_id
+      secret_key:
+        from_secret: aws_secret_access_key
+      region: eu-west-1
+      registry: 712456266611.dkr.ecr.eu-west-1.amazonaws.com
+      repo: 712456266611.dkr.ecr.eu-west-1.amazonaws.com/solesupplier-web
+      cache_from: 712456266611.dkr.ecr.eu-west-1.amazonaws.com/solesupplier-web:1
+      auto_tag: 'true'
+
+trigger:
+  event:
+    - tag

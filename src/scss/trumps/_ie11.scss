@@ -1,0 +1,8 @@
+////
+/// Use Modinizer's feature detection to detect IE11, then nest all classes within the class outputted by Modinizer, eg: checking for SVG SMIL will output the class "no-smil" on the body in IE11
+/// @author XXXX XXXXXXXXXX
+/// @group Internet Explorer 11
+/// @link https://modernizr.com/
+////
+
+// .no-smil {}

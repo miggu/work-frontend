@@ -1,0 +1,42 @@
+////
+/// @name Popular Brands Component
+/// @author Neil Sayers
+///
+////
+  .popular-brands {
+    .card {
+      padding: 0 0 12px 0;
+      @include md-up {
+        padding: 0 12px;
+      }
+    }
+  }
+
+  .brands-area {
+    text-align: center;
+
+    .card {
+      width: 50%;
+      @include md-up {
+        width: 25%;
+      }
+      @include lg-up {
+        width: 16.66667%;
+        display: none;
+        &:nth-child(-n+6) {
+          display: block;
+        }
+
+      }
+
+      &__image--brands-link {
+        padding: 0 25px;
+        display: block;
+      }
+
+      &__image--brands-image {
+        max-width: 90%;
+        opacity: .5;
+      }
+    }
+  }

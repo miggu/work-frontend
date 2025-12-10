@@ -1,0 +1,97 @@
+/////
+/// @name GDPR Alert
+/// @group Alerts
+/// @author Rob Watson & Miguel Gomez
+/// The GDPR alert is designed to only display if no GDPR cookie exists. This check is done with JS.
+////
+
+.gdpr {
+	 display: none;
+	 background-color: rgba(0, 0, 0, 0);
+	 transition: background-color 0.3s ease;
+
+	&--active {
+		display: flex;
+		background-color: rgba(0, 0, 0, 0.35);
+	}
+
+  height: 100%;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  overflow: hidden;
+	justify-content: center;
+	align-items: center;
+
+  section {
+    max-width: 500px;
+		width: 70%;
+		min-height: 100px;
+		background-color: $Shark;
+		padding: 24px 30px 36px;
+		border-radius: 6px;
+		-webkit-box-shadow: 0px 0px 19px 1px rgba(0,0,0,0.75);
+		-moz-box-shadow: 0px 0px 19px 1px rgba(0,0,0,0.75);
+		box-shadow: 0px 0px 19px 1px rgba(0,0,0,0.75);
+		color: $White;
+
+		a {
+			color: $Orange;
+			text-decoration: none;
+
+			&.gdpr-info {
+				color: #B7B7B8;
+			}
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+  }
+
+  svg {
+    display: block;
+		margin: 0 auto 12px;
+  }
+
+  h1 {
+		color: $White;
+    text-align: center;
+		margin-bottom: 6px;
+		@include font-size( 24,28 )
+  }
+
+  &__btn-container {
+    display: flex;
+		margin: 12px 0 0;
+		justify-content: space-around;
+		@include font-size (16,21)
+		font-weight: 700;
+  }
+
+  #aria-dialog-gdpr-desc {
+    color: $White;
+		text-align: center;
+		max-width: 660px;
+		margin: 0 auto 24px;
+  }
+
+	.gdpr-accept {
+		padding-left: 35px;
+		position: relative;
+		svg {
+			margin-bottom: 0;
+			position: absolute;
+			left: 0;
+			top: 50%;
+			transform: translate(0, -50%);
+		}
+	}
+}
+
+.btn--gdpr-accept.btn--gdpr {
+  color : $Shark;
+  background-color: $White;
+}
